@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="VERI Spine animated overview">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1E4D35" fill-opacity="0.09"/>
+    </pattern>
+    <linearGradient id="pgrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E4D35"/>
+      <stop offset="100%" stop-color="#76A688"/>
+    </linearGradient>
+    <clipPath id="frameClip">
+      <rect x="14" y="14" width="772" height="422" rx="16"/>
+    </clipPath>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", Inter, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; }
+      .kicker { font-size: 11px; font-weight: 800; letter-spacing: 2px; fill: #477356; }
+      .h1 { font-size: 56px; font-weight: 800; fill: #17251c; letter-spacing: -1.5px; }
+      .h2 { font-size: 34px; font-weight: 800; fill: #17251c; letter-spacing: -0.8px; }
+      .p { font-size: 15px; fill: #33463a; }
+      .big { font-size: 48px; font-weight: 800; fill: #1E4D35; letter-spacing: -1px; }
+
+      /* Progress bar: 18s continuous 60fps */
+      .pbar { transform-box: fill-box; transform-origin: left center; animation: prog 18s linear infinite; }
+      @keyframes prog { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+
+      /* 6 scenes x 3s = 18s (each = 16.666%) */
+      .s { opacity: 0; }
+      .s1 { animation: sc1 18s ease-in-out infinite; }
+      .s2 { animation: sc2 18s ease-in-out infinite; }
+      .s3 { animation: sc3 18s ease-in-out infinite; }
+      .s4 { animation: sc4 18s ease-in-out infinite; }
+      .s5 { animation: sc5 18s ease-in-out infinite; }
+      .s6 { animation: sc6 18s ease-in-out infinite; }
+
+      @keyframes sc1 { 0%,14.5%{opacity:1;transform:none} 16.6%{opacity:0;transform:translateY(-8px)} 98%{opacity:0;transform:translateY(10px)} 100%{opacity:1;transform:none} }
+      @keyframes sc2 { 0%,16%{opacity:0;transform:translateY(10px)} 19%,31%{opacity:1;transform:none} 33.3%{opacity:0;transform:translateY(-8px)} 100%{opacity:0} }
+      @keyframes sc3 { 0%,32.8%{opacity:0;transform:translateY(10px)} 35.5%,48%{opacity:1;transform:none} 50%{opacity:0;transform:translateY(-8px)} 100%{opacity:0} }
+      @keyframes sc4 { 0%,49.5%{opacity:0;transform:translateY(10px)} 52%,64.5%{opacity:1;transform:none} 66.6%{opacity:0;transform:translateY(-8px)} 100%{opacity:0} }
+      @keyframes sc5 { 0%,66%{opacity:0;transform:translateY(10px)} 69%,81.5%{opacity:1;transform:none} 83.3%{opacity:0;transform:translateY(-8px)} 100%{opacity:0} }
+      @keyframes sc6 { 0%,82.8%{opacity:0;transform:translateY(10px)} 85.5%,97.5%{opacity:1;transform:none} 100%{opacity:0;transform:translateY(-8px)} }
+
+      /* Scene 1: Spine vertebra snap */
+      .v1 { animation: snap1 18s cubic-bezier(.22,1.35,.36,1) infinite; }
+      .v2 { animation: snap2 18s cubic-bezier(.22,1.35,.36,1) infinite; }
+      .v3 { animation: snap3 18s cubic-bezier(.22,1.35,.36,1) infinite; }
+      .v4 { animation: snap4 18s cubic-bezier(.22,1.35,.36,1) infinite; }
+      .v5 { animation: snap5 18s cubic-bezier(.22,1.35,.36,1) infinite; }
+      .v6 { animation: snap6 18s cubic-bezier(.22,1.35,.36,1) infinite; }
+      @keyframes snap1 { 0%{opacity:0;transform:translateY(-4px)} 2.5%,16%{opacity:1;transform:none} 17%,100%{opacity:0} }
+      @keyframes snap2 { 0%,1.2%{opacity:0;transform:translateY(-4px)} 3.7%,16%{opacity:1;transform:none} 17%,100%{opacity:0} }
+      @keyframes snap3 { 0%,2.4%{opacity:0;transform:translateY(-4px)} 4.9%,16%{opacity:1;transform:none} 17%,100%{opacity:0} }
+      @keyframes snap4 { 0%,3.6%{opacity:0;transform:translateY(-4px)} 6.1%,16%{opacity:1;transform:none} 17%,100%{opacity:0} }
+      @keyframes snap5 { 0%,4.8%{opacity:0;transform:translateY(-4px)} 7.3%,16%{opacity:1;transform:none} 17%,100%{opacity:0} }
+      @keyframes snap6 { 0%,6.0%{opacity:0;transform:translateY(-4px)} 8.5%,16%{opacity:1;transform:none} 17%,100%{opacity:0} }
+
+      /* Scene 2: Overflow shake */
+      .badchip { animation: bshake 18s ease infinite; }
+      @keyframes bshake {
+        0%,21%{transform:translateX(0)}
+        22%{transform:translateX(-6px)}
+        23%{transform:translateX(6px)}
+        24%{transform:translateX(-4px)}
+        25%{transform:translateX(4px)}
+        26%,100%{transform:translateX(0)}
+      }
+
+      /* Scene 4: Capacity meter active step */
+      .m1 { animation: mh1 18s ease infinite; }
+      .m2 { animation: mh2 18s ease infinite; }
+      .m3 { animation: mh3 18s ease infinite; }
+      .m4 { animation: mh4 18s ease infinite; }
+      @keyframes mh1 { 0%,51%{opacity:.45;transform:none} 52%,55%{opacity:1;transform:translateY(-5px)} 56%,100%{opacity:.45;transform:none} }
+      @keyframes mh2 { 0%,55%{opacity:.45;transform:none} 56%,58.5%{opacity:1;transform:translateY(-5px)} 59.5%,100%{opacity:.45;transform:none} }
+      @keyframes mh3 { 0%,58.5%{opacity:.45;transform:none} 59.5%,61.5%{opacity:1;transform:translateY(-5px)} 62.5%,100%{opacity:.45;transform:none} }
+      @keyframes mh4 {
+        0%,61%{opacity:.45;transform:none}
+        62%{opacity:1;transform:translate(-5px,-5px)}
+        62.8%{opacity:1;transform:translate(5px,-5px)}
+        63.6%{opacity:1;transform:translate(-3px,-5px)}
+        64.4%,66%{opacity:1;transform:translate(0,-5px)}
+        67%,100%{opacity:.45;transform:none}
+      }
+
+      /* Scene 5: Live Token Swap (Cream -> Dark -> Blue) */
+      .swap-bg { animation: swbg 18s ease-in-out infinite; }
+      .swap-ink { animation: swink 18s ease-in-out infinite; }
+      .swap-slot { animation: swslot 18s ease-in-out infinite; }
+      @keyframes swbg {
+        0%,71%{fill:#fffdf6;stroke:#1E4D35}
+        72.5%,76.5%{fill:#152019;stroke:#76A688}
+        78%,83%{fill:#eef4fb;stroke:#26548a}
+        100%{fill:#fffdf6;stroke:#1E4D35}
+      }
+      @keyframes swink {
+        0%,71%{fill:#17251c}
+        72.5%,76.5%{fill:#eef6ee}
+        78%,83%{fill:#14253d}
+        100%{fill:#17251c}
+      }
+      @keyframes swslot {
+        0%,71%{fill:#f0ead9;stroke:#9ab5a1}
+        72.5%,76.5%{fill:#1f3027;stroke:#4b7a5d}
+        78%,83%{fill:#ffffff;stroke:#5f8ec4}
+        100%{fill:#f0ead9;stroke:#9ab5a1}
+      }
+    </style>
+  </defs>
+
+  <!-- Background & Editorial Frame -->
+  <rect width="800" height="450" fill="#f7f3e6"/>
+  <rect width="800" height="450" fill="url(#dots)"/>
+  <rect x="14" y="14" width="772" height="422" rx="16" fill="#fffdf6" fill-opacity="0.62" stroke="#1E4D35" stroke-opacity="0.2" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <circle cx="42" cy="39" r="3.5" fill="#1E4D35"/>
+  <text x="54" y="43" class="mono" font-size="11" font-weight="700" letter-spacing="1.8" fill="#526558">VERI SPINE · v2.3</text>
+  <text x="758" y="43" class="mono" font-size="11" font-weight="700" letter-spacing="1.5" fill="#526558" text-anchor="end">60 FPS · ZERO DEPS</text>
+
+  <g clip-path="url(#frameClip)">
+
+    <!-- SCENE 1: Hero & Vertebra Snap -->
+    <g class="s s1">
+      <g transform="translate(88, 128) scale(7.5)">
+        <g fill="#1E4D35">
+          <path class="v1" d="M8 2Q8 1.4 8.7 1.4Q12 1.85 15.3 1.4Q16 1.4 16 2V2.3H17.95A0.85 0.85 0 0 1 17.95 4H16V4.3Q16 4.9 15.2 5.05Q12 5.35 8.8 5.05Q8 4.9 8 4.3V4H6.05A0.85 0.85 0 0 1 6.05 2.3H8Z"/>
+          <path class="v3" d="M7.6 9.4Q7.6 8.8 8.3 8.8Q12 9.25 15.7 8.8Q16.4 8.8 16.4 9.4V9.7H18.9A0.9 0.9 0 0 1 18.9 11.5H16.4V11.8Q16.4 12.4 15.6 12.55Q12 12.85 8.4 12.55Q7.6 12.4 7.6 11.8V11.5H5.1A0.9 0.9 0 0 1 5.1 9.7H7.6Z"/>
+          <path class="v5" d="M7.3 16.9Q7.3 16.3 8 16.3Q12 16.75 16 16.3Q16.7 16.3 16.7 16.9V17.1H19.65A0.95 0.95 0 0 1 19.65 19H16.7V19.2Q16.7 19.8 15.9 19.95Q12 20.3 8.1 19.95Q7.3 19.8 7.3 19.2V19H4.35A0.95 0.95 0 0 1 4.35 17.1H7.3Z"/>
+          <path class="v6" d="M9.5 21Q12 21.35 14.5 21Q14.6 21.4 12.65 22.45Q12 23.15 11.35 22.45Q9.4 21.4 9.5 21Z"/>
+        </g>
+        <g fill="#76A688">
+          <path class="v2" d="M8.62 6.18Q12 6.58 15.38 6.18A0.72 0.72 0 0 1 15.38 7.62Q12 8.02 8.62 7.62A0.72 0.72 0 0 1 8.62 6.18Z"/>
+          <path class="v4" d="M8.32 13.68Q12 14.08 15.68 13.68A0.72 0.72 0 0 1 15.68 15.12Q12 15.52 8.32 15.12A0.72 0.72 0 0 1 8.32 13.68Z"/>
+        </g>
+      </g>
+      <text x="295" y="168" class="kicker">NULLNODE8 · WHITE-MODEL SPINE</text>
+      <text x="295" y="232" class="h1">VERI Spine</text>
+      <text x="295" y="268" class="p" font-weight="700">Pre-built UI blocks with locked capacity.</text>
+      <text x="295" y="294" class="p">Assemble from one source of truth — don't guess.</text>
+    </g>
+
+    <!-- SCENE 2: The Problem -->
+    <g class="s s2">
+      <text x="64" y="118" class="kicker">01 · THE PROBLEM</text>
+      <text x="64" y="164" class="h2">Built for 6 items. Fed 60.</text>
+      <text x="64" y="198" class="p">AI-generated UI looks plausible — until real data arrives with no structural contract.</text>
+
+      <rect x="64" y="230" width="112" height="38" rx="10" fill="#fffdf6" stroke="#9ab5a1" stroke-width="1.5"/>
+      <text x="120" y="254" font-size="13.5" font-weight="700" fill="#17251c" text-anchor="middle">Cards ×6</text>
+
+      <rect x="188" y="230" width="118" height="38" rx="10" fill="#fffdf6" stroke="#9ab5a1" stroke-width="1.5"/>
+      <text x="247" y="254" font-size="13.5" font-weight="700" fill="#17251c" text-anchor="middle">Cards ×12</text>
+
+      <rect x="318" y="230" width="118" height="38" rx="10" fill="#fffdf6" stroke="#9ab5a1" stroke-width="1.5"/>
+      <text x="377" y="254" font-size="13.5" font-weight="700" fill="#17251c" text-anchor="middle">Cards ×24</text>
+
+      <g class="badchip">
+        <rect x="448" y="230" width="218" height="38" rx="10" fill="#fae1df" stroke="#b34448" stroke-width="1.8"/>
+        <text x="557" y="254" font-size="13.5" font-weight="800" fill="#842226" text-anchor="middle">✕ Cards ×60 — OVERFLOW</text>
+      </g>
+
+      <rect x="64" y="282" width="142" height="36" rx="10" fill="#fae1df" stroke="#b34448" stroke-width="1.5"/>
+      <text x="135" y="305" font-size="13" font-weight="700" fill="#842226" text-anchor="middle">Empty state?</text>
+
+      <rect x="218" y="282" width="142" height="36" rx="10" fill="#fae1df" stroke="#b34448" stroke-width="1.5"/>
+      <text x="289" y="305" font-size="13" font-weight="700" fill="#842226" text-anchor="middle">Error state?</text>
+    </g>
+
+    <!-- SCENE 3: 662 Blocks -->
+    <g class="s s3">
+      <text x="64" y="110" class="kicker">02 · WHITE-MODEL REGISTRY</text>
+      <text x="64" y="164" class="big">662 blocks</text>
+      <text x="64" y="196" class="p">Every block declares its slots, states, typed fields — and exact capacity ceiling.</text>
+
+      <rect x="64" y="226" width="214" height="114" rx="14" fill="#fffdf6" stroke="#1E4D35" stroke-opacity="0.35" stroke-width="1.5"/>
+      <text x="84" y="264" font-size="26" font-weight="800" fill="#1E4D35">183</text>
+      <text x="84" y="290" font-size="13" font-weight="700" fill="#17251c">Web skeletons</text>
+      <text x="84" y="312" font-size="12" fill="#526558">Cards, grids, drawers, tables</text>
+
+      <rect x="293" y="226" width="214" height="114" rx="14" fill="#fffdf6" stroke="#1E4D35" stroke-opacity="0.35" stroke-width="1.5"/>
+      <text x="313" y="264" font-size="26" font-weight="800" fill="#1E4D35">185</text>
+      <text x="313" y="290" font-size="13" font-weight="700" fill="#17251c">Effect blocks</text>
+      <text x="313" y="312" font-size="12" fill="#526558">Entrances, presses, reveals</text>
+
+      <rect x="522" y="226" width="214" height="114" rx="14" fill="#fffdf6" stroke="#1E4D35" stroke-opacity="0.35" stroke-width="1.5"/>
+      <text x="542" y="264" font-size="26" font-weight="800" fill="#1E4D35">74 / 74</text>
+      <text x="542" y="290" font-size="13" font-weight="700" fill="#17251c">Mother nodes</text>
+      <text x="542" y="312" font-size="12" fill="#526558">Zero gaps · 95.2% non-E4</text>
+    </g>
+
+    <!-- SCENE 4: Capacity Gate -->
+    <g class="s s4">
+      <text x="64" y="106" class="kicker">03 · THREE-TIER CAPACITY · web:shop-grid</text>
+      <text x="64" y="150" class="h2">Past the ceiling, the gate blocks.</text>
+      <text x="64" y="188" class="h2" fill="#1E4D35">And names the replacement.</text>
+
+      <g class="m1">
+        <rect x="64" y="218" width="158" height="82" rx="12" fill="#1E4D35"/>
+        <text x="143" y="254" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+        <text x="143" y="278" font-size="12.5" fill="#d4ead9" text-anchor="middle">sweet · ideal</text>
+      </g>
+      <g class="m2">
+        <rect x="234" y="218" width="158" height="82" rx="12" fill="#e7c664"/>
+        <text x="313" y="254" font-size="24" font-weight="800" fill="#2b2307" text-anchor="middle">12</text>
+        <text x="313" y="278" font-size="12.5" fill="#4f3e07" text-anchor="middle">soft · warn</text>
+      </g>
+      <g class="m3">
+        <rect x="404" y="218" width="158" height="82" rx="12" fill="#1E4D35"/>
+        <text x="483" y="254" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">24</text>
+        <text x="483" y="278" font-size="12.5" fill="#d4ead9" text-anchor="middle">hard · ceiling</text>
+      </g>
+      <g class="m4">
+        <rect x="574" y="218" width="162" height="82" rx="12" fill="#b34448"/>
+        <text x="655" y="254" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">25+</text>
+        <text x="655" y="278" font-size="12.5" font-weight="700" fill="#ffecec" text-anchor="middle">BLOCKED</text>
+      </g>
+
+      <rect x="64" y="322" width="530" height="38" rx="10" fill="#7d1f23"/>
+      <text x="82" y="346" class="mono" font-size="13" font-weight="700" fill="#ffecec">✕ 25 items &gt; hard 24 → escalateTo: web:ledger-list</text>
+    </g>
+
+    <!-- SCENE 5: nodeRef + Live Token Swap -->
+    <g class="s s5">
+      <text x="64" y="102" class="kicker">04 · TYPED nodeRef &amp; ZERO-LAYOUT TOKEN SWAP</text>
+      <text x="64" y="144" class="h2">One syntax. Structure never moves.</text>
+
+      <!-- Left: nodeRef terminal -->
+      <rect x="64" y="172" width="320" height="184" rx="14" fill="#17251c"/>
+      <text x="84" y="206" class="mono" font-size="13" fill="#7fd49e" font-weight="700">node:<tspan fill="#fff" font-weight="400">card</tspan></text>
+      <text x="84" y="232" class="mono" font-size="13" fill="#7fd49e" font-weight="700">web:<tspan fill="#fff" font-weight="400">shop-grid</tspan></text>
+      <text x="84" y="258" class="mono" font-size="13" fill="#7fd49e" font-weight="700">fx:<tspan fill="#fff" font-weight="400">fx-spring</tspan></text>
+      <text x="84" y="294" class="mono" font-size="12.5" fill="#ff9498" font-weight="700">✕ shop-grid → REJECTED (bare id)</text>
+      <text x="84" y="326" class="mono" font-size="12.5" fill="#8be2aa" font-weight="700">✓ 1,547 / 1,547 links resolved</text>
+
+      <!-- Right: Live Token Swap Card -->
+      <rect class="swap-bg" x="404" y="172" width="332" height="184" rx="14" stroke-width="2"/>
+      <text class="swap-ink" x="426" y="206" font-size="15" font-weight="800">web:shop-grid</text>
+      <text x="714" y="206" class="mono" font-size="11" font-weight="700" fill="#76A688" text-anchor="end">TOKEN SWAP</text>
+
+      <rect class="swap-slot" x="426" y="226" width="88" height="62" rx="9" stroke-width="1.5"/>
+      <rect class="swap-slot" x="526" y="226" width="88" height="62" rx="9" stroke-width="1.5"/>
+      <rect class="swap-slot" x="626" y="226" width="88" height="62" rx="9" stroke-width="1.5"/>
+      <text class="swap-ink mono" x="426" y="324" font-size="12" opacity="0.8">Layout delta: 0px · Capacity: 3/12/24</text>
+    </g>
+
+    <!-- SCENE 6: Closing -->
+    <g class="s s6">
+      <text x="64" y="124" class="kicker">VERI SPINE · NULLNODE8</text>
+      <text x="64" y="176" class="h1" font-size="48">Assemble, don't guess.</text>
+
+      <rect x="64" y="202" width="112" height="30" rx="15" fill="#1E4D35" fill-opacity="0.12"/>
+      <text x="120" y="222" font-size="12.5" font-weight="700" fill="#1E4D35" text-anchor="middle">662 Blocks</text>
+
+      <rect x="186" y="202" width="120" height="30" rx="15" fill="#1E4D35" fill-opacity="0.12"/>
+      <text x="246" y="222" font-size="12.5" font-weight="700" fill="#1E4D35" text-anchor="middle">79 / 79 Tests</text>
+
+      <rect x="316" y="202" width="136" height="30" rx="15" fill="#1E4D35" fill-opacity="0.12"/>
+      <text x="384" y="222" font-size="12.5" font-weight="700" fill="#1E4D35" text-anchor="middle">0 Dependencies</text>
+
+      <rect x="462" y="202" width="110" height="30" rx="15" fill="#1E4D35" fill-opacity="0.12"/>
+      <text x="517" y="222" font-size="12.5" font-weight="700" fill="#1E4D35" text-anchor="middle">MIT License</text>
+
+      <rect x="64" y="254" width="560" height="72" rx="12" fill="#17251c"/>
+      <text x="84" y="284" class="mono" font-size="13.5" fill="#d6eadb"><tspan fill="#7fd49e" font-weight="700">$</tspan> git clone https://github.com/NULLNODE8/veri-spine.git</text>
+      <text x="84" y="309" class="mono" font-size="13.5" fill="#d6eadb"><tspan fill="#7fd49e" font-weight="700">$</tspan> node veri.mjs validate</text>
+    </g>
+
+    <!-- Bottom Progress Bar -->
+    <rect x="14" y="432" width="772" height="4" fill="#1E4D35" fill-opacity="0.1"/>
+    <rect class="pbar" x="14" y="432" width="772" height="4" fill="url(#pgrad)"/>
+  </g>
+</svg>

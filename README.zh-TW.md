@@ -36,7 +36,7 @@
 </p>
 
 <p align="center">
-  <img src="examples/intro.webp" width="760" alt="VERI Spine 介紹動畫：脊椎組裝、溢出、662 積木、容量三段、nodeRef、換 token 換皮">
+  <img src="examples/intro.svg" width="760" alt="VERI Spine 介紹動畫：脊椎組裝、溢出、662 積木、容量三段、nodeRef、換 token 換皮">
 </p>
 
 ---

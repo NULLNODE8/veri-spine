@@ -36,7 +36,7 @@
 </p>
 
 <p align="center">
-  <img src="examples/intro-en.webp" width="760" alt="VERI Spine intro: spine assembly, overflow, 662 blocks, capacity limits, nodeRef, token reskin">
+  <img src="examples/intro-en.svg" width="760" alt="VERI Spine intro: spine assembly, overflow, 662 blocks, capacity limits, nodeRef, token reskin">
 </p>
 
 ---
