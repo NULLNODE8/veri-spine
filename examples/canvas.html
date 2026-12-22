@@ -1,72 +1,784 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VERI by NULLNODE8 白模型脊椎 — 可跑畫布</title>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VERI Spine — Interactive White-Model Playground</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,"Noto Sans TC",sans-serif;background:#f4f1e8;color:#1d241c}
-.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
-h1{font-size:20px;margin:0 0 4px}.sub{font-size:13px;color:#5a665a;margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.card{background:#fffdf6;border:1px solid #ddd6c4;border-radius:12px;padding:16px}
-.card h2{font-size:16px;margin:0 0 8px}.num{font-size:20px;font-weight:700;color:#2e5c3f}
-small{font-size:13px;color:#5a665a}
-input[type=range]{width:100%}button{background:#2e5c3f;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer}
-input[type=text]{width:100%;padding:8px;border:1px solid #ccc4ae;border-radius:8px;font-size:13px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;margin-top:10px}
-.tile{background:#e7e2d2;border-radius:6px;height:40px;display:grid;place-items:center;font-size:13px}
-.tile.warn{background:#f2d492}.tile.over{background:#e5a09a}
-.msg{font-size:13px;margin-top:8px;min-height:20px}.ok{color:#2e5c3f}.warn-t{color:#8a6414}.bad{color:#a13b34}
-code{font-size:13px;background:#eee9da;padding:2px 6px;border-radius:4px}
-.stage{height:120px;display:grid;place-items:center;background:#eef0e6;border-radius:8px;overflow:hidden}
-.ball{width:44px;height:44px;border-radius:50%;background:#2e5c3f}
-@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(var(--peak,1.2))}100%{transform:scale(1)}}
-.play{animation:pop var(--dur,480ms) cubic-bezier(.2,.9,.3,1) 1}
-pre{font-size:13px;background:#1d241c;color:#d8e6d0;padding:12px;border-radius:8px;overflow:auto}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
-</style></head><body><div class="wrap">
-<h1>VERI by NULLNODE8 — 白模型脊椎</h1>
-<p class="sub">662 筆實作 · 74 母節點 · 容量三段防 overflow · nodeRef 正規寫法 — 下面三個互動親手試</p>
-<div class="grid">
-<section class="card"><h2>662 攤開</h2>
-<p><span class="num">183</span> <small>網站骨架</small>　<span class="num">185</span> <small>特效</small></p>
-<p><span class="num">195</span> <small>節點</small>　<span class="num">19</span> <small>場景</small>　<span class="num">80</span> <small>預備→實作</small></p>
-<p><small>非 E4 證據 554/582＝95.2% · 公式 645 · 配方基底 61 · 特效母體 31</small></p></section>
-<section class="card"><h2>① 容量三段 — web:shop-grid</h2>
-<small>sweet 3 · soft 12 · hard 24，拉滑桿塞商品</small>
-<input type="range" id="n" min="1" max="30" value="6">
-<div class="msg" id="capMsg"></div><div class="tiles" id="tiles"></div></section>
-<section class="card"><h2>② nodeRef 檢查</h2>
-<small>引用只有一種寫法，裸 id 擋下。試試改輸入：</small>
-<input type="text" id="ref" value="node:recipe-boss-smite">
-<div class="msg" id="refMsg"></div>
-<p><small>合法：<code>node:card</code> <code>fx:fx-spring</code> <code>web:shop-grid</code><br>擋下：<code>card</code> <code>recipe-boss-smite</code></small></p></section>
-<section class="card"><h2>③ 最簡單 FX 拉強度</h2>
-<small>強度 <span id="iv">3</span> / 5 — 節奏套公式，不寫死 ms</small>
-<input type="range" id="inten" min="1" max="5" value="3">
-<div class="stage"><div class="ball" id="ball"></div></div>
-<p><button id="playBtn">播一次</button></p></section>
-<section class="card"><h2>快速開始 CLI</h2>
-<pre>node veri.mjs stats --json
-node veri.mjs list mother --json
+  *{box-sizing:border-box}
+  :root{
+    --bg:#f7f3e6;
+    --grid:rgba(30,77,53,.075);
+    --surface:#fffdf6;
+    --surface-2:#f0ead9;
+    --ink:#17251c;
+    --muted:#526558;
+    --accent:#1E4D35;
+    --accent-2:#76A688;
+    --accent-soft:rgba(30,77,53,.1);
+    --border:rgba(30,77,53,.18);
+    --code-bg:#16231b;
+    --code-ink:#d4ead9;
+    --warn-bg:#f9e8b8;
+    --warn-ink:#735008;
+    --warn-bd:#d4a738;
+    --bad-bg:#fae0de;
+    --bad-ink:#872226;
+    --bad-bd:#c24b4f;
+    --shadow:0 10px 28px rgba(23,37,28,.06);
+  }
+  [data-theme="dark"]{
+    --bg:#101914;
+    --grid:rgba(118,166,136,.08);
+    --surface:#17241d;
+    --surface-2:#1f3027;
+    --ink:#ebf4ec;
+    --muted:#9ab5a3;
+    --accent:#67b987;
+    --accent-2:#3d845a;
+    --accent-soft:rgba(103,185,135,.15);
+    --border:rgba(118,166,136,.24);
+    --code-bg:#0b120e;
+    --code-ink:#cbe6d3;
+    --warn-bg:rgba(231,198,100,.18);
+    --warn-ink:#f5d678;
+    --warn-bd:#c79e36;
+    --bad-bg:rgba(194,75,79,.22);
+    --bad-ink:#ff9a9e;
+    --bad-bd:#d95b60;
+    --shadow:0 12px 30px rgba(0,0,0,.35);
+  }
+  [data-theme="blue"]{
+    --bg:#eef3fa;
+    --grid:rgba(41,82,132,.075);
+    --surface:#ffffff;
+    --surface-2:#e3ecf7;
+    --ink:#14253d;
+    --muted:#516782;
+    --accent:#26548a;
+    --accent-2:#5f8ec4;
+    --accent-soft:rgba(38,84,138,.1);
+    --border:rgba(38,84,138,.18);
+    --code-bg:#122033;
+    --code-ink:#d4e4f7;
+    --shadow:0 10px 28px rgba(20,37,61,.07);
+  }
+  [data-theme="clay"]{
+    --bg:#f8f1eb;
+    --grid:rgba(138,67,44,.07);
+    --surface:#fffaf6;
+    --surface-2:#efe2d7;
+    --ink:#2b1c17;
+    --muted:#735a50;
+    --accent:#9c4328;
+    --accent-2:#d07d60;
+    --accent-soft:rgba(156,67,40,.11);
+    --border:rgba(156,67,40,.2);
+    --code-bg:#241612;
+    --code-ink:#f3dfd5;
+    --shadow:0 10px 28px rgba(43,28,23,.06);
+  }
+
+  html,body{
+    margin:0;min-height:100%;
+    background:radial-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px,var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Segoe UI",Inter,sans-serif;
+    line-height:1.55;
+    transition:background-color .35s ease,color .35s ease;
+  }
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Header */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(12px);
+    background:color-mix(in srgb, var(--bg) 84%, transparent);
+    border-bottom:1px solid var(--border);
+  }
+  .topbar-inner{
+    max-width:1160px;margin:0 auto;padding:12px 20px;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:15px;letter-spacing:-.01em}
+  .brand svg{width:28px;height:28px;flex:none}
+  .brand small{font-weight:600;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+  .nav-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+  .theme-bar{
+    display:inline-flex;align-items:center;gap:4px;padding:3px;
+    border-radius:999px;background:var(--surface-2);border:1px solid var(--border);
+  }
+  .theme-btn{
+    border:0;background:transparent;color:var(--muted);cursor:pointer;
+    padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;
+    display:inline-flex;align-items:center;gap:5px;transition:all .2s;
+  }
+  .theme-btn.active{background:var(--accent);color:#fff}
+  .swatch{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .lang-btn{
+    border:1px solid var(--border);background:var(--surface);color:var(--ink);
+    padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;
+  }
+  .nav-link{
+    font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:8px;
+    color:var(--muted);transition:color .2s,background .2s;
+  }
+  .nav-link:hover{color:var(--accent);background:var(--accent-soft);text-decoration:none}
+
+  /* Main container */
+  .wrap{max-width:1160px;margin:0 auto;padding:28px 20px 64px}
+
+  /* Hero */
+  .hero{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;
+    margin-bottom:24px;
+  }
+  .hero h1{margin:0 0 6px;font-size:clamp(26px,3.8vw,38px);line-height:1.1;letter-spacing:-.025em}
+  .hero p{margin:0;color:var(--muted);font-size:15px;max-width:58ch}
+  .stats-strip{
+    display:flex;flex-wrap:wrap;gap:8px;
+  }
+  .stat-pill{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:8px 14px;display:flex;flex-direction:column;min-width:96px;
+    box-shadow:var(--shadow);
+  }
+  .stat-pill b{font-size:18px;color:var(--accent);line-height:1.1}
+  .stat-pill span{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+
+  /* Toast */
+  .token-toast{
+    position:fixed;bottom:20px;right:20px;z-index:40;
+    background:var(--code-bg);color:var(--code-ink);
+    border:1px solid var(--accent-2);border-radius:12px;
+    padding:10px 15px;font-size:12.5px;font-weight:600;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);
+    opacity:0;transform:translateY(10px);pointer-events:none;
+    transition:opacity .25s ease,transform .25s ease;
+  }
+  .token-toast.show{opacity:1;transform:none}
+
+  /* Cards layout */
+  .layout{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+  @media(max-width:920px){.layout{grid-template-columns:1fr}}
+  .stack{display:flex;flex-direction:column;gap:18px}
+
+  .card{
+    background:var(--surface);border:1.5px solid var(--border);
+    border-radius:16px;padding:20px;box-shadow:var(--shadow);
+    transition:background-color .35s ease,border-color .35s ease;
+  }
+  .card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+  .card-title{display:flex;align-items:center;gap:8px;margin:0;font-size:16.5px;font-weight:800}
+  .badge-num{
+    display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;
+    background:var(--accent);color:#fff;font-size:12px;font-weight:800;
+  }
+  .sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+
+  /* Controls */
+  .seg{display:inline-flex;flex-wrap:wrap;gap:5px}
+  .pill-btn{
+    border:1px solid var(--border);background:var(--surface-2);color:var(--ink);
+    padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;
+    transition:all .18s;
+  }
+  .pill-btn:hover{border-color:var(--accent)}
+  .pill-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .primary-btn{
+    border:0;background:var(--accent);color:#fff;padding:8px 14px;border-radius:9px;
+    font-size:13px;font-weight:700;cursor:pointer;transition:transform .15s,opacity .15s;
+  }
+  .primary-btn:hover{opacity:.92}
+  .primary-btn:active{transform:scale(.97)}
+
+  input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer;margin:8px 0}
+  input[type=text]{
+    width:100%;padding:10px 13px;border-radius:10px;
+    border:1.5px solid var(--border);background:var(--surface-2);color:var(--ink);
+    font-size:13.5px;outline:none;transition:border-color .2s;
+  }
+  input[type=text]:focus{border-color:var(--accent)}
+
+  /* Module 1: Capacity Gate */
+  .cap-bar{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 12px;
+  }
+  .cap-zone{
+    text-align:center;padding:8px 6px;border-radius:9px;
+    background:var(--surface-2);font-size:11.5px;border:1.5px solid transparent;
+    transition:all .2s;
+  }
+  .cap-zone b{display:block;font-size:15px}
+  .cap-zone.z-sweet{background:var(--accent);color:#fff}
+  .cap-zone.z-soft{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .cap-zone.z-warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn-ink)}
+  .cap-zone.z-block{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad-ink);animation:shake .38s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+
+  .gate-banner{
+    border-radius:11px;padding:10px 13px;font-size:13px;font-weight:600;
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+    margin-bottom:12px;border:1.5px solid transparent;
+  }
+  .gate-banner.ok{background:var(--accent-soft);color:var(--accent);border-color:var(--border)}
+  .gate-banner.warn{background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-bd)}
+  .gate-banner.bad{background:var(--bad-bg);color:var(--bad-ink);border-color:var(--bad-bd)}
+
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:7px;margin-bottom:12px}
+  .tile{
+    background:var(--surface-2);border:1px solid var(--border);border-radius:8px;
+    padding:8px 6px;text-align:center;font-size:12px;font-weight:700;
+    transition:transform .2s,background .2s;
+  }
+  .tile small{display:block;font-weight:500;font-size:10px;color:var(--muted)}
+  .tile.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn-ink)}
+  .tile.over{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad-ink)}
+
+  /* Escalated ledger view */
+  .ledger{
+    border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:12px;
+    max-height:210px;overflow-y:auto;
+  }
+  .ledger-row{
+    display:grid;grid-template-columns:44px 1fr 78px 64px;gap:8px;align-items:center;
+    padding:6px 12px;font-size:12px;border-bottom:1px solid var(--border);
+  }
+  .ledger-row.head{background:var(--surface-2);font-weight:800;position:sticky;top:0}
+  .ledger-row:last-child{border-bottom:0}
+
+  pre.json-out{
+    margin:0;padding:12px 14px;border-radius:11px;background:var(--code-bg);color:var(--code-ink);
+    font-size:12px;line-height:1.55;overflow-x:auto;
+  }
+
+  /* Module 2: nodeRef */
+  .ref-result{
+    margin-top:10px;padding:10px 13px;border-radius:10px;font-size:13px;font-weight:600;
+    border:1.5px solid transparent;
+  }
+  .ref-result.ok{background:var(--accent-soft);color:var(--accent);border-color:var(--border)}
+  .ref-result.bad{background:var(--bad-bg);color:var(--bad-ink);border-color:var(--bad-bd)}
+  .chip-group{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .test-chip{
+    border:1px solid var(--border);background:var(--surface-2);color:var(--ink);
+    padding:4px 9px;border-radius:7px;font-size:11.5px;cursor:pointer;
+  }
+  .test-chip.bad-c{border-color:var(--bad-bd);color:var(--bad-ink)}
+  .test-chip:hover{border-color:var(--accent)}
+
+  /* Module 3: FX Playground */
+  .fx-stage{
+    height:132px;border-radius:12px;background:var(--surface-2);border:1px dashed var(--border);
+    display:grid;place-items:center;margin:12px 0;overflow:hidden;position:relative;
+  }
+  .fx-target{
+    padding:12px 22px;border-radius:12px;background:var(--accent);color:#fff;
+    font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.14);
+    position:relative;
+  }
+  @keyframes fx-spring{0%{transform:scale(.55);opacity:.3}60%{transform:scale(var(--peak,1.22));opacity:1}100%{transform:scale(1)}}
+  @keyframes fx-slide{0%{transform:translateY(var(--dist,26px));opacity:0}100%{transform:none;opacity:1}}
+  @keyframes fx-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(calc(var(--dist,8px)*-1))}40%{transform:translateX(var(--dist,8px))}60%{transform:translateX(calc(var(--dist,8px)*-.6))}80%{transform:translateX(calc(var(--dist,8px)*.6))}}
+  @keyframes fx-pulse{0%{box-shadow:0 0 0 0 var(--accent)}70%{box-shadow:0 0 0 var(--ring,22px) transparent}100%{box-shadow:0 0 0 0 transparent}}
+  .anim-spring{animation:fx-spring var(--dur,480ms) var(--ease,cubic-bezier(.22,1.35,.36,1)) 1}
+  .anim-slide{animation:fx-slide var(--dur,420ms) var(--ease,cubic-bezier(.22,1,.36,1)) 1}
+  .anim-shake{animation:fx-shake var(--dur,380ms) ease 1}
+  .anim-pulse{animation:fx-pulse var(--dur,620ms) ease-out 1}
+
+  .fx-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted)}
+
+  /* Module 4: State Inspector */
+  .state-preview{
+    border:1.5px solid var(--border);border-radius:12px;padding:18px;min-height:126px;
+    background:var(--surface-2);display:flex;flex-direction:column;justify-content:center;
+    margin-top:12px;
+  }
+  .skel-line{height:12px;border-radius:6px;background:var(--border);margin:5px 0;animation:shimmer 1.2s ease-in-out infinite}
+  @keyframes shimmer{0%,100%{opacity:.45}50%{opacity:1}}
+
+  /* Footer CLI */
+  .cli-wrap{margin-top:18px;display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+  @media(max-width:860px){.cli-wrap{grid-template-columns:1fr}}
+  .copy-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g fill="currentColor" style="color:var(--accent)">
+          <path d="M8 2Q8 1.4 8.7 1.4Q12 1.85 15.3 1.4Q16 1.4 16 2V2.3H17.95A0.85 0.85 0 0 1 17.95 4H16V4.3Q16 4.9 15.2 5.05Q12 5.35 8.8 5.05Q8 4.9 8 4.3V4H6.05A0.85 0.85 0 0 1 6.05 2.3H8Z"/>
+          <path d="M7.6 9.4Q7.6 8.8 8.3 8.8Q12 9.25 15.7 8.8Q16.4 8.8 16.4 9.4V9.7H18.9A0.9 0.9 0 0 1 18.9 11.5H16.4V11.8Q16.4 12.4 15.6 12.55Q12 12.85 8.4 12.55Q7.6 12.4 7.6 11.8V11.5H5.1A0.9 0.9 0 0 1 5.1 9.7H7.6Z"/>
+          <path d="M7.3 16.9Q7.3 16.3 8 16.3Q12 16.75 16 16.3Q16.7 16.3 16.7 16.9V17.1H19.65A0.95 0.95 0 0 1 19.65 19H16.7V19.2Q16.7 19.8 15.9 19.95Q12 20.3 8.1 19.95Q7.3 19.8 7.3 19.2V19H4.35A0.95 0.95 0 0 1 4.35 17.1H7.3Z"/>
+          <path d="M9.5 21Q12 21.35 14.5 21Q14.6 21.4 12.65 22.45Q12 23.15 11.35 22.45Q9.4 21.4 9.5 21Z"/>
+        </g>
+        <g fill="currentColor" style="color:var(--accent-2)">
+          <path d="M8.62 6.18Q12 6.58 15.38 6.18A0.72 0.72 0 0 1 15.38 7.62Q12 8.02 8.62 7.62A0.72 0.72 0 0 1 8.62 6.18Z"/>
+          <path d="M8.32 13.68Q12 14.08 15.68 13.68A0.72 0.72 0 0 1 15.68 15.12Q12 15.52 8.32 15.12A0.72 0.72 0 0 1 8.32 13.68Z"/>
+        </g>
+      </svg>
+      <span>VERI Spine</span>
+      <small class="mono">v2.3 Canvas</small>
+    </div>
+
+    <div class="nav-controls">
+      <div class="theme-bar" role="group" aria-label="Token theme switcher">
+        <button class="theme-btn active" data-set-theme="cream"><i class="swatch" style="background:#1E4D35"></i><span data-i18n="tCream">奶油深綠</span></button>
+        <button class="theme-btn" data-set-theme="dark"><i class="swatch" style="background:#17241d"></i><span data-i18n="tDark">黑曜深色</span></button>
+        <button class="theme-btn" data-set-theme="blue"><i class="swatch" style="background:#26548a"></i><span data-i18n="tBlue">藍圖冷藍</span></button>
+        <button class="theme-btn" data-set-theme="clay"><i class="swatch" style="background:#9c4328"></i><span data-i18n="tClay">陶土暖橘</span></button>
+      </div>
+      <button class="lang-btn" id="langBtn">EN</button>
+      <a class="nav-link" href="../stress/stress-wall.html" data-i18n="stressLink">Stress Wall</a>
+      <a class="nav-link" href="https://github.com/NULLNODE8/veri-spine" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1 data-i18n="heroTitle">白模型脊椎 — 互動體驗畫布</h1>
+      <p data-i18n="heroSub">親手試試容量三段門禁、escalateTo 自動升級版面、nodeRef 型別驗證、FX 公式強度，以及頂部一鍵換 token（結構 0px 位移）。</p>
+    </div>
+    <div class="stats-strip">
+      <div class="stat-pill"><b>662</b><span data-i18n="stBlocks">實作積木</span></div>
+      <div class="stat-pill"><b>74/74</b><span data-i18n="stMothers">母節點零缺</span></div>
+      <div class="stat-pill"><b>79/79</b><span data-i18n="stTests">測試通過</span></div>
+      <div class="stat-pill"><b>95.2%</b><span data-i18n="stEv">非 E4 證據</span></div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <!-- Left column: Capacity Gate + State Inspector -->
+    <div class="stack">
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="badge-num">1</span><span data-i18n="m1Title">容量三段門禁 &amp; escalateTo</span></h2>
+          <div class="seg" id="blockPicker">
+            <button class="pill-btn active mono" data-blk="shop-grid">web:shop-grid</button>
+            <button class="pill-btn mono" data-blk="kpi-strip">web:kpi-strip</button>
+            <button class="pill-btn mono" data-blk="kanban">web:kanban</button>
+          </div>
+        </div>
+        <p class="sub" id="capSub"></p>
+
+        <div class="seg" style="margin-bottom:6px">
+          <button class="pill-btn" data-jump="sweet">Sweet</button>
+          <button class="pill-btn" data-jump="soft">Soft</button>
+          <button class="pill-btn" data-jump="hard">Hard</button>
+          <button class="pill-btn" data-jump="over" style="color:var(--bad-ink);border-color:var(--bad-bd)">Overflow!</button>
+        </div>
+
+        <input type="range" id="capSlider" min="1" max="30" value="6">
+
+        <div class="cap-bar" id="capBar">
+          <div class="cap-zone"><b id="zSweet">3</b><span>sweet</span></div>
+          <div class="cap-zone"><b id="zSoft">12</b><span>soft</span></div>
+          <div class="cap-zone"><b id="zHard">24</b><span>hard</span></div>
+          <div class="cap-zone"><b id="zOver">25+</b><span>BLOCKED</span></div>
+        </div>
+
+        <div class="gate-banner ok" id="gateBanner">
+          <span id="gateText"></span>
+          <button class="primary-btn" id="escalateBtn" style="display:none"></button>
+        </div>
+
+        <div id="capVisual"></div>
+        <pre class="json-out mono" id="gateJson"></pre>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="badge-num">4</span><span data-i18n="m4Title">白模型狀態合約（State Contract）</span></h2>
+          <div class="seg" id="statePicker">
+            <button class="pill-btn active" data-st="default">default</button>
+            <button class="pill-btn" data-st="empty">empty</button>
+            <button class="pill-btn" data-st="loading">loading</button>
+            <button class="pill-btn" data-st="error">error</button>
+            <button class="pill-btn" data-st="sold-out">sold-out</button>
+          </div>
+        </div>
+        <p class="sub" data-i18n="m4Sub">每個積木都事先宣告完整狀態，不再上線後才發現沒寫空狀態或錯誤頁。</p>
+        <div class="state-preview" id="statePreview"></div>
+      </section>
+    </div>
+
+    <!-- Right column: nodeRef + FX Playground -->
+    <div class="stack">
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="badge-num">2</span><span data-i18n="m2Title">nodeRef 正規引用驗證</span></h2>
+          <span class="mono" style="font-size:11.5px;color:var(--muted)">1,547 / 1,547 resolved</span>
+        </div>
+        <p class="sub" data-i18n="m2Sub">所有引用統一為型別化 UID，裸 id 與非法前綴在門禁直接攔截。</p>
+
+        <input type="text" class="mono" id="refInput" value="node:recipe-boss-smite" aria-label="nodeRef input">
+        <div class="ref-result ok mono" id="refResult"></div>
+
+        <div class="chip-group">
+          <button class="test-chip mono" data-ref="node:card">node:card</button>
+          <button class="test-chip mono" data-ref="web:shop-grid">web:shop-grid</button>
+          <button class="test-chip mono" data-ref="fx:fx-spring">fx:fx-spring</button>
+          <button class="test-chip mono" data-ref="node:formula-bounce-decay">node:formula-bounce-decay</button>
+          <button class="test-chip bad-c mono" data-ref="shop-grid">✕ shop-grid</button>
+          <button class="test-chip bad-c mono" data-ref="custom:hero">✕ custom:hero</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span class="badge-num">3</span><span data-i18n="m3Title">FX 母體＋節奏公式</span></h2>
+          <button class="primary-btn" id="playFxBtn" data-i18n="replay">▶ 播放動效</button>
+        </div>
+        <p class="sub" data-i18n="m3Sub">動效收斂到最簡母體，由「強度 1–5」與「節奏公式」即時算出曲線與時長，不寫死毫秒。</p>
+
+        <div class="seg" id="fxPicker" style="margin-bottom:10px">
+          <button class="pill-btn active mono" data-fx="spring">fx:fx-spring</button>
+          <button class="pill-btn mono" data-fx="slide">fx:fx-slide-up</button>
+          <button class="pill-btn mono" data-fx="shake">fx:fx-shake</button>
+          <button class="pill-btn mono" data-fx="pulse">fx:fx-pulse-ring</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700">
+          <span data-i18n="intensityLabel">強度（Intensity）</span>
+          <span class="mono" id="fxIntLabel">3 / 5</span>
+        </div>
+        <input type="range" id="fxSlider" min="1" max="5" value="3">
+
+        <div class="fx-stage">
+          <div class="fx-target mono" id="fxTarget">web:card · fx-spring</div>
+        </div>
+
+        <div class="fx-meta mono">
+          <span id="fxFormulaOut">formula: spring(1.42) · 450ms</span>
+          <span data-i18n="fxNote">31 母體 · 645 公式 · 61 配方基底</span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- CLI & Honest Limits -->
+  <section class="cli-wrap">
+    <div class="card">
+      <div class="copy-row">
+        <h2 class="card-title" style="margin:0" data-i18n="cliTitle">快速開始 CLI（零依賴 · Node ≥ 18）</h2>
+        <button class="pill-btn" id="copyCliBtn" data-i18n="copy">複製指令</button>
+      </div>
+      <pre class="json-out mono" id="cliCode">git clone https://github.com/NULLNODE8/veri-spine.git
+cd veri-spine
+node veri.mjs stats --json
 node veri.mjs get web:shop-grid --json
-node veri.mjs validate --json
+node veri.mjs validate
 node test.mjs</pre>
-<small>零依賴，只要 Node.js。exit 0 成功 / 1 不過 / 2 用法錯誤。</small></section>
-<section class="card"><h2>誠實的限制</h2>
-<small>逐件 render 精修中 · 約 160 塊容量上限 E4 排真站量測 · 品味由人判 · 真機未驗 · 授權待定</small></section>
-</div></div>
+    </div>
+    <div class="card">
+      <h2 class="card-title" style="margin:0 0 10px" data-i18n="limitsTitle">誠實的限制 · MIT License</h2>
+      <p class="sub" style="margin-bottom:8px" data-i18n="limitsBody">
+        • 逐件 render 精修持續進行中；部分特效為母體近似並已明標。<br>
+        • 約 160 件容量上限仍基於歸納（E4），排程真站量測中。<br>
+        • 測試全過代表下限守住——最終品味永遠由人決定。<br>
+        • 已採用 <strong>MIT License</strong>，可自由使用、修改與導入專案。
+      </p>
+    </div>
+  </section>
+</main>
+
+<div class="token-toast mono" id="toast"></div>
+
 <script>
-const n=document.getElementById('n'),tiles=document.getElementById('tiles'),capMsg=document.getElementById('capMsg');
-function cap(){const v=+n.value;tiles.innerHTML='';
- for(let i=0;i<v;i++){const d=document.createElement('div');d.className='tile'+(v>24?' over':v>12?' warn':'');d.textContent=i+1;tiles.appendChild(d)}
- capMsg.innerHTML=v<=3?'<span class="ok">'+v+' 件 — sweet 區，最好</span>':v<=12?'<span class="ok">'+v+' 件 — soft 內，還可以</span>':v<=24?'<span class="warn-t">'+v+' 件 — 超過 soft 12，門禁警告</span>':'<span class="bad">'+v+' 件 — 超過 hard 24，硬擋！改用 web:ledger-list / web:data-table</span>'}
-n.oninput=cap;cap();
-const ref=document.getElementById('ref'),refMsg=document.getElementById('refMsg');
-const okRe=/^(node|fx|web|scene):[a-z0-9][a-z0-9-]*$/;
-function chk(){const v=ref.value.trim();
- refMsg.innerHTML=okRe.test(v)?'<span class="ok">✓ '+v+' 解析通過（1547/1547 全解析）</span>':'<span class="bad">✕ 擋下：裸 id 或格式錯，引用一律 nodeRef uid</span>'}
-ref.oninput=chk;chk();
-const inten=document.getElementById('inten'),ball=document.getElementById('ball'),iv=document.getElementById('iv');
-document.getElementById('playBtn').onclick=()=>{const v=+inten.value;iv.textContent=v;
- ball.style.setProperty('--peak',1+v*0.14);ball.style.setProperty('--dur',(300+v*90)+'ms');
- ball.classList.remove('play');void ball.offsetWidth;ball.classList.add('play')};
-inten.oninput=()=>iv.textContent=inten.value;
-</script></body></html>
+const I18N = {
+  zh: {
+    tCream:'奶油深綠', tDark:'黑曜深色', tBlue:'藍圖冷藍', tClay:'陶土暖橘',
+    stressLink:'天花板實測牆',
+    heroTitle:'白模型脊椎 — 互動體驗畫布',
+    heroSub:'親手試試容量三段門禁、escalateTo 自動升級版面、nodeRef 型別驗證、FX 公式強度，以及頂部一鍵換 token（結構 0px 位移）。',
+    stBlocks:'實作積木', stMothers:'母節點零缺', stTests:'測試通過', stEv:'非 E4 證據',
+    m1Title:'容量三段門禁 & escalateTo',
+    m2Title:'nodeRef 正規引用驗證',
+    m2Sub:'所有引用統一為型別化 UID，裸 id 與非法前綴在門禁直接攔截。',
+    m3Title:'FX 母體＋節奏公式',
+    m3Sub:'動效收斂到最簡母體，由「強度 1–5」與「節奏公式」即時算出曲線與時長，不寫死毫秒。',
+    replay:'▶ 播放動效', intensityLabel:'強度（Intensity）', fxNote:'31 母體 · 645 公式 · 61 配方基底',
+    m4Title:'白模型狀態合約（State Contract）',
+    m4Sub:'每個積木都事先宣告完整狀態，不再上線後才發現沒寫空狀態或錯誤頁。',
+    cliTitle:'快速開始 CLI（零依賴 · Node ≥ 18）', copy:'複製指令', copied:'已複製！',
+    limitsTitle:'誠實的限制 · MIT License',
+    limitsBody:'• 逐件 render 精修持續進行中；部分特效為母體近似並已明標。<br>• 約 160 件容量上限仍基於歸納（E4），排程真站量測中。<br>• 測試全過代表下限守住——最終品味永遠由人決定。<br>• 已採用 <strong>MIT License</strong>，可自由使用、修改與導入專案。',
+    capSweet: (n,b)=>`✓ ${n} 件 — sweet 理想區（${b.uid} 最好看的負載）`,
+    capSoft:  (n,b)=>`✓ ${n} 件 — soft 範圍內，狀態健康`,
+    capWarn:  (n,b)=>`⚠ ${n} 件 — 超過 soft ${b.soft}（hard ${b.hard}），門禁警告開始擁擠`,
+    capBlock: (n,b)=>`✕ ${n} 件 — 超過 hard ${b.hard}，門禁硬擋！建議改用 ${b.escalateTo[0]}`,
+    escBtn:   (to)=>`一鍵升級 → 改用 ${to}`,
+    escBack:  (from)=>`↩ 切回原本的 ${from}`,
+    escDone:  (n,to)=>`✓ 已升級至 ${to}：高密度表格模式，輕鬆容納 ${n} 筆資料不溢出`,
+    refOk:    (d,id)=>`✓ 通過 · domain="${d}" · id="${id}"（1,547/1,547 引用全解析）`,
+    refBad:   (v)=>`✕ 門禁擋下："${v || '(empty)'}" — 必須為 (node|fx|web|scene):<kebab-id>，不接受裸 id`,
+    toast:    (t)=>`✓ Token 已切換：${t} · 版面位移 0px`
+  },
+  en: {
+    tCream:'Cream & Green', tDark:'Obsidian Dark', tBlue:'Blueprint Blue', tClay:'Warm Clay',
+    stressLink:'Stress Wall',
+    heroTitle:'VERI Spine — Interactive Playground',
+    heroSub:'Test three-tier capacity gates, live escalateTo layout upgrades, typed nodeRef validation, formula-driven FX intensity, and zero-layout token reskinning.',
+    stBlocks:'Blocks', stMothers:'Mothers', stTests:'Tests Passing', stEv:'Non-E4 Evidence',
+    m1Title:'Three-Tier Capacity Gate & escalateTo',
+    m2Title:'Typed nodeRef Validator',
+    m2Sub:'Every reference uses a typed UID. Bare IDs and unknown prefixes are rejected at the gate.',
+    m3Title:'FX Mother + Rhythm Formula',
+    m3Sub:'Motion reduces to simple FX primitives scaled by intensity (1–5) and a rhythm formula — never hard-coded ms.',
+    replay:'▶ Replay FX', intensityLabel:'Intensity', fxNote:'31 mothers · 645 formulas · 61 recipe bases',
+    m4Title:'White-Model State Contract',
+    m4Sub:'Every block declares its edge states up front — no improvised empty or error screens in production.',
+    cliTitle:'Quick Start CLI (Zero deps · Node ≥ 18)', copy:'Copy', copied:'Copied!',
+    limitsTitle:'Honest Limits · MIT License',
+    limitsBody:'• Per-item render refinement is ongoing; mother-level approximations are explicitly labeled.<br>• ~160 capacity ceilings still rest on induction (E4), queued for real-site measurement.<br>• Passing tests guarantees the floor holds — visual taste stays a human call.<br>• Licensed under <strong>MIT License</strong> — free to use, modify, and adopt.',
+    capSweet: (n,b)=>`✓ ${n} items — sweet spot (ideal load for ${b.uid})`,
+    capSoft:  (n,b)=>`✓ ${n} items — within soft tier, healthy layout`,
+    capWarn:  (n,b)=>`⚠ ${n} items — past soft ${b.soft} (hard ${b.hard}), gate warns of crowding`,
+    capBlock: (n,b)=>`✕ ${n} items — exceeds hard ${b.hard}, BLOCKED! Escalate to ${b.escalateTo[0]}`,
+    escBtn:   (to)=>`Escalate → Switch to ${to}`,
+    escBack:  (from)=>`↩ Switch back to ${from}`,
+    escDone:  (n,to)=>`✓ Escalated to ${to}: high-density ledger handles ${n} items with zero overflow`,
+    refOk:    (d,id)=>`✓ RESOLVED · domain="${d}" · id="${id}" (1,547/1,547 valid)`,
+    refBad:   (v)=>`✕ REJECTED: "${v || '(empty)'}" — expected (node|fx|web|scene):<kebab-id>, bare IDs blocked`,
+    toast:    (t)=>`✓ Token swapped: ${t} · Layout delta: 0px`
+  }
+};
+
+const BLOCKS = {
+  'shop-grid': { uid:'web:shop-grid', sweet:3, soft:12, hard:24, max:30, def:6, escalateTo:['web:ledger-list','web:data-table'] },
+  'kpi-strip': { uid:'web:kpi-strip', sweet:3, soft:4,  hard:6,  max:12, def:4, escalateTo:['web:metric-grid','web:data-table'] },
+  'kanban':    { uid:'web:kanban',    sweet:3, soft:5,  hard:7,  max:12, def:5, escalateTo:['web:swimlane-board','web:data-table'] }
+};
+
+let lang = (navigator.language || '').startsWith('zh') ? 'zh' : 'en';
+let curBlkKey = 'shop-grid';
+let escalated = false;
+let curFx = 'spring';
+let curState = 'default';
+
+const $ = id => document.getElementById(id);
+
+function applyI18n(){
+  const dict = I18N[lang];
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+  $('langBtn').textContent = lang === 'zh' ? 'EN' : '繁中';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (dict[k]) el.innerHTML = dict[k];
+  });
+  renderCap();
+  renderRef();
+  renderState();
+}
+
+// Theme switcher
+let toastTimer;
+document.querySelectorAll('[data-set-theme]').forEach(btn => {
+  btn.onclick = () => {
+    const th = btn.dataset.setTheme;
+    if (th === 'cream') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', th);
+    document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.toggle('active', b === btn));
+    const t = $('toast');
+    t.textContent = I18N[lang].toast(btn.textContent.trim());
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  };
+});
+
+$('langBtn').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; applyI18n(); };
+
+// Module 1: Capacity Gate
+function selectBlock(key){
+  curBlkKey = key;
+  escalated = false;
+  const b = BLOCKS[key];
+  const s = $('capSlider');
+  s.max = b.max;
+  s.value = b.def;
+  document.querySelectorAll('#blockPicker .pill-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.blk === key));
+  renderCap();
+}
+document.querySelectorAll('#blockPicker .pill-btn').forEach(btn => btn.onclick = () => selectBlock(btn.dataset.blk));
+
+document.querySelectorAll('[data-jump]').forEach(btn => {
+  btn.onclick = () => {
+    const b = BLOCKS[curBlkKey];
+    const mode = btn.dataset.jump;
+    escalated = false;
+    $('capSlider').value = mode === 'sweet' ? b.sweet : mode === 'soft' ? b.soft : mode === 'hard' ? b.hard : Math.min(b.max, b.hard + 3);
+    renderCap();
+  };
+});
+
+$('capSlider').oninput = () => { escalated = false; renderCap(); };
+$('escalateBtn').onclick = () => { escalated = !escalated; renderCap(); };
+
+function renderCap(){
+  const b = BLOCKS[curBlkKey];
+  const n = +$('capSlider').value;
+  const d = I18N[lang];
+  $('capSub').textContent = `${b.uid} · sweet ${b.sweet} · soft ${b.soft} · hard ${b.hard} · escalateTo: ${b.escalateTo.join(', ')}`;
+  $('zSweet').textContent = b.sweet;
+  $('zSoft').textContent = b.soft;
+  $('zHard').textContent = b.hard;
+  $('zOver').textContent = (b.hard + 1) + '+';
+
+  const zones = [...$('capBar').children];
+  zones.forEach(z => z.className = 'cap-zone');
+  if (n <= b.sweet) zones[0].classList.add('z-sweet');
+  else if (n <= b.soft) zones[1].classList.add('z-soft');
+  else if (n <= b.hard) zones[2].classList.add('z-warn');
+  else zones[3].classList.add('z-block');
+
+  const banner = $('gateBanner');
+  const btn = $('escalateBtn');
+  const visual = $('capVisual');
+
+  if (escalated) {
+    banner.className = 'gate-banner ok';
+    $('gateText').textContent = d.escDone(n, b.escalateTo[0]);
+    btn.style.display = 'inline-block';
+    btn.textContent = d.escBack(b.uid);
+    let rows = `<div class="ledger-row head mono"><span>#</span><span>Item</span><span>Status</span><span>Slot</span></div>`;
+    for (let i = 1; i <= n; i++) {
+      rows += `<div class="ledger-row mono"><span>${String(i).padStart(2,'0')}</span><span>${b.escalateTo[0]} row</span><span style="color:var(--accent)">OK</span><span>compact</span></div>`;
+    }
+    visual.innerHTML = `<div class="ledger">${rows}</div>`;
+    $('gateJson').textContent = JSON.stringify({
+      ok: true, block: b.escalateTo[0], escalatedFrom: b.uid, count: n, overflow: false
+    }, null, 2);
+    return;
+  }
+
+  let status = 'ok', tier = n <= b.sweet ? 'sweet' : 'soft';
+  if (n > b.hard) { status = 'bad'; tier = 'blocked'; }
+  else if (n > b.soft) { status = 'warn'; tier = 'hard'; }
+
+  banner.className = 'gate-banner ' + status;
+  $('gateText').textContent = n <= b.sweet ? d.capSweet(n,b) : n <= b.soft ? d.capSoft(n,b) : n <= b.hard ? d.capWarn(n,b) : d.capBlock(n,b);
+  if (n > b.hard) {
+    btn.style.display = 'inline-block';
+    btn.textContent = d.escBtn(b.escalateTo[0]);
+  } else {
+    btn.style.display = 'none';
+  }
+
+  let html = '<div class="tiles">';
+  for (let i = 1; i <= n; i++) {
+    const cls = n > b.hard ? ' over' : n > b.soft ? ' warn' : '';
+    html += `<div class="tile${cls}">#${i}<small>slot</small></div>`;
+  }
+  html += '</div>';
+  visual.innerHTML = html;
+
+  $('gateJson').textContent = JSON.stringify({
+    ok: n <= b.hard,
+    block: b.uid,
+    count: n,
+    tier,
+    limits: { sweet: b.sweet, soft: b.soft, hard: b.hard },
+    ...(n > b.soft ? { escalateTo: b.escalateTo } : {})
+  }, null, 2);
+}
+
+// Module 2: nodeRef
+const REF_RE = /^(node|fx|web|scene):([a-z0-9][a-z0-9-]*)$/;
+function renderRef(){
+  const v = $('refInput').value.trim();
+  const m = v.match(REF_RE);
+  const el = $('refResult');
+  if (m) {
+    el.className = 'ref-result ok mono';
+    el.textContent = I18N[lang].refOk(m[1], m[2]);
+  } else {
+    el.className = 'ref-result bad mono';
+    el.textContent = I18N[lang].refBad(v);
+  }
+}
+$('refInput').oninput = renderRef;
+document.querySelectorAll('[data-ref]').forEach(btn => {
+  btn.onclick = () => { $('refInput').value = btn.dataset.ref; renderRef(); };
+});
+
+// Module 3: FX
+function playFx(){
+  const v = +$('fxSlider').value;
+  $('fxIntLabel').textContent = `${v} / 5`;
+  const target = $('fxTarget');
+  const dur = Math.round(240 + v * 75);
+  const peak = (1 + v * 0.1).toFixed(2);
+  const dist = Math.round(6 + v * 5) + 'px';
+  const ring = Math.round(10 + v * 7) + 'px';
+
+  target.textContent = `web:card · fx:${curFx}`;
+  target.style.setProperty('--dur', dur + 'ms');
+  target.style.setProperty('--peak', peak);
+  target.style.setProperty('--dist', dist);
+  target.style.setProperty('--ring', ring);
+
+  target.className = 'fx-target mono';
+  void target.offsetWidth;
+  target.classList.add('anim-' + curFx);
+
+  const fMap = {
+    spring: `formula-spring-overshoot(peak=${peak}) · ${dur}ms`,
+    slide:  `formula-ease-out(dy=${dist}) · ${dur}ms`,
+    shake:  `formula-reject-decay(dx=${dist}) · ${dur}ms`,
+    pulse:  `formula-focus-ring(r=${ring}) · ${dur}ms`
+  };
+  $('fxFormulaOut').textContent = fMap[curFx];
+}
+document.querySelectorAll('#fxPicker .pill-btn').forEach(btn => {
+  btn.onclick = () => {
+    curFx = btn.dataset.fx;
+    document.querySelectorAll('#fxPicker .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+    playFx();
+  };
+});
+$('fxSlider').oninput = playFx;
+$('playFxBtn').onclick = playFx;
+
+// Module 4: State Inspector
+function renderState(){
+  const p = $('statePreview');
+  const zh = lang === 'zh';
+  const views = {
+    default: `<div style="display:flex;justify-content:space-between;align-items:center"><strong>${zh?'商品卡片 #01 · VERI White Model':'Product Card #01 · VERI White Model'}</strong><span class="pill-btn active mono" style="pointer-events:none">state: default</span></div><p class="sub" style="margin:6px 0 0">${zh?'所有槽位（title / price / media / cta）完整對齊，容量在 sweet 範圍內。':'All declared slots (title / price / media / cta) aligned inside sweet capacity.'}</p>`,
+    empty:   `<div style="text-align:center"><div class="mono" style="font-weight:800;color:var(--muted)">[ state: empty ]</div><p class="sub" style="margin:6px 0 0">${zh?'目前沒有項目——明確顯示空狀態與引導動作，不留空白破版。':'No items yet — explicit empty state with recovery CTA, never a blank screen.'}</p></div>`,
+    loading: `<div class="mono" style="font-size:11.5px;color:var(--muted);margin-bottom:6px">state: loading · skeleton locked to slot geometry</div><div class="skel-line" style="width:58%"></div><div class="skel-line" style="width:86%"></div><div class="skel-line" style="width:42%"></div>`,
+    error:   `<div style="color:var(--bad-ink)"><strong class="mono">✕ state: error</strong><p style="margin:5px 0 0;font-size:13px">${zh?'資料載入失敗（503）——內建重試槽位，不崩潰整個畫面。':'Failed to load data (503) — built-in retry slot keeps layout intact.'}</p></div>`,
+    'sold-out': `<div style="display:flex;justify-content:space-between;align-items:center;opacity:.75"><strong>${zh?'商品卡片 #01（已售完）':'Product Card #01 (Sold Out)'}</strong><span class="pill-btn mono" style="border-color:var(--warn-bd);color:var(--warn-ink)">state: sold-out</span></div><p class="sub" style="margin:6px 0 0">${zh?'CTA 自動降級為「貨到通知」，價格與庫存槽位明確標示。':'CTA degrades to "Notify me" automatically; inventory slot locked.'}</p>`
+  };
+  p.innerHTML = views[curState];
+}
+document.querySelectorAll('#statePicker .pill-btn').forEach(btn => {
+  btn.onclick = () => {
+    curState = btn.dataset.st;
+    document.querySelectorAll('#statePicker .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderState();
+  };
+});
+
+// Copy CLI
+$('copyCliBtn').onclick = () => {
+  navigator.clipboard?.writeText($('cliCode').textContent);
+  const b = $('copyCliBtn');
+  b.textContent = I18N[lang].copied;
+  setTimeout(() => b.textContent = I18N[lang].copy, 1500);
+};
+
+applyI18n();
+playFx();
+</script>
+</body>
+</html>
