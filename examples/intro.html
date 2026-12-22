@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VERI Spine — 介紹動畫</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ece7d8;color:#17251c;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;font-size:16px}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar b{font-size:20px;margin-right:auto}
+button{font:inherit;font-size:13px;padding:9px 14px;border:1px solid #1E4D35;border-radius:999px;background:#fffdf4;color:#1E4D35;cursor:pointer;min-height:40px}
+button.on,button:hover{background:#1E4D35;color:#fff}
+.stage{position:relative;aspect-ratio:16/9;background:#f7f3e6;border:2px solid #1E4D35;border-radius:20px;overflow:hidden}
+.scene{position:absolute;inset:0;padding:4.5% 6%;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+.scene.active{opacity:1;transform:none;pointer-events:auto}
+.kicker{font-size:13px;letter-spacing:.18em;color:#4d7a5c;font-weight:700}
+h1{font-size:clamp(34px,6.5vw,68px);line-height:1.02;margin:10px 0}
+h2{font-size:clamp(26px,4.4vw,46px);line-height:1.12;margin:8px 0 12px}
+p{font-size:16px;line-height:1.65;margin:6px 0;max-width:38em}
+.big{font-size:clamp(30px,5vw,54px);font-weight:800;color:#1E4D35}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.progress{height:8px;background:#d8d2bd;border-radius:99px;margin:12px 0;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:#1E4D35;transition:width .3s linear}
+.dots{display:flex;flex-wrap:wrap;gap:8px}
+.note{font-size:13px;color:#5a6a5e;margin-top:10px;line-height:1.6}
+.hero{display:flex;gap:28px;align-items:center}
+.hero svg{width:clamp(110px,20vw,210px);height:auto;flex:none}
+.hero svg path{opacity:0;transform:translateY(-14px);transition:all .5s ease}
+.scene.active .hero svg path{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.card{background:#fffdf4;border:1.5px solid #1E4D35;border-radius:14px;padding:14px;min-height:92px}
+.card b{font-size:20px;display:block}.card span{font-size:13px;color:#5a6a5e;line-height:1.5;display:block;margin-top:4px}
+.pile{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-width:720px}
+.chip{padding:10px 13px;border-radius:10px;background:#fffdf4;border:1.5px solid #9db8a4;font-size:13px}
+.chip.bad{background:#f6d9d4;border-color:#a75154;color:#7c2d30;font-weight:700}
+.meter{display:flex;gap:8px;margin:16px 0 8px;max-width:760px}
+.meter div{flex:1;text-align:center;padding:14px 6px;border-radius:12px;background:#e3ead9;font-size:13px;transition:all .35s}
+.meter div.hot{background:#1E4D35;color:#fff;transform:translateY(-4px)}
+.meter div.warn{background:#e8c96a}.meter div.block{background:#a75154;color:#fff}
+.meter b{display:block;font-size:20px}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;max-width:820px}
+.ref{background:#17251c;color:#cfe6d4;border-radius:12px;padding:14px;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.7}
+.ref b{color:#fff}
+.skin{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.skin .a{background:#f7f3e6}.skin .b{background:#17251c;color:#e8f2e4;border-color:#17251c}.skin .b span{color:#a9c4ae}
+.skin .c{background:#e8eef7;border-color:#33527a}.skin .c span{color:#5a6f8c}
+@media(max-width:640px){.stage{aspect-ratio:4/5}.hero{flex-direction:column;align-items:flex-start;gap:10px}.grid,.skin,.refs{grid-template-columns:1fr}.card{min-height:0}.scene{padding:22px;justify-content:flex-start;overflow:auto}}
+</style></head><body><div class="wrap">
+<div class="bar"><b>VERI Spine 介紹動畫</b>
+<button id="play">暫停</button><button id="replay">重播</button>
+<button id="prev">上一幕</button><button id="next">下一幕</button></div>
+<div class="stage">
+<section class="scene"><div class="hero">
+<svg viewBox="0 0 24 24" role="img" aria-label="VERI Spine 脊椎圖示"><g fill="#1E4D35">
+<path d="M8 2Q8 1.4 8.7 1.4Q12 1.85 15.3 1.4Q16 1.4 16 2V2.3H17.95A0.85 0.85 0 0 1 17.95 4H16V4.3Q16 4.9 15.2 5.05Q12 5.35 8.8 5.05Q8 4.9 8 4.3V4H6.05A0.85 0.85 0 0 1 6.05 2.3H8Z"/>
+<path d="M7.6 9.4Q7.6 8.8 8.3 8.8Q12 9.25 15.7 8.8Q16.4 8.8 16.4 9.4V9.7H18.9A0.9 0.9 0 0 1 18.9 11.5H16.4V11.8Q16.4 12.4 15.6 12.55Q12 12.85 8.4 12.55Q7.6 12.4 7.6 11.8V11.5H5.1A0.9 0.9 0 0 1 5.1 9.7H7.6Z"/>
+<path d="M7.3 16.9Q7.3 16.3 8 16.3Q12 16.75 16 16.3Q16.7 16.3 16.7 16.9V17.1H19.65A0.95 0.95 0 0 1 19.65 19H16.7V19.2Q16.7 19.8 15.9 19.95Q12 20.3 8.1 19.95Q7.3 19.8 7.3 19.2V19H4.35A0.95 0.95 0 0 1 4.35 17.1H7.3Z"/>
+<path d="M9.5 21Q12 21.35 14.5 21Q14.6 21.4 12.65 22.45Q12 23.15 11.35 22.45Q9.4 21.4 9.5 21Z"/></g>
+<g fill="#76A688"><path d="M8.62 6.18Q12 6.58 15.38 6.18A0.72 0.72 0 0 1 15.38 7.62Q12 8.02 8.62 7.62A0.72 0.72 0 0 1 8.62 6.18Z"/>
+<path d="M8.32 13.68Q12 14.08 15.68 13.68A0.72 0.72 0 0 1 15.68 15.12Q12 15.52 8.32 15.12A0.72 0.72 0 0 1 8.32 13.68Z"/></g></svg>
+<div><div class="kicker">NULLNODE8 · WHITE-MODEL SPINE</div><h1>VERI Spine</h1>
+<p><strong>給 AI 做介面的白模型脊椎。</strong><br>預先寫好的 UI 積木，容量鎖死——拼裝，不用猜。</p></div></div></section>
+<section class="scene"><div class="kicker">01 · 問題</div><h2>為 6 件寫的元件，<br>被餵了 60 件。</h2>
+<p>狀態現場發明、間距每頁重猜、溢出上線才發現。AI 生成的介面更糟：看起來合理，底下沒有合約。</p>
+<div class="pile"><span class="chip">卡片 ×6</span><span class="chip">卡片 ×12</span><span class="chip">卡片 ×24</span><span class="chip bad">卡片 ×60 溢出</span><span class="chip bad">空狀態？</span><span class="chip bad">錯誤狀態？</span></div></section>
+<section class="scene"><div class="kicker">02 · 白模型積木庫</div>
+<div class="big"><span id="count">0</span> 件積木</div>
+<p>先寫好、量測過、門禁執法。每件宣告槽位、狀態、數據欄位——和能裝多少。</p>
+<div class="grid">
+<div class="card"><b>183</b><span>Web 骨架<br>卡片、格線、抽屜、表格</span></div>
+<div class="card"><b>185</b><span>特效積木<br>進場、按壓、揭曉、儀式</span></div>
+<div class="card"><b>74 / 74</b><span>母節點空缺歸零<br>36 骨架＋38 特效</span></div></div></section>
+<section class="scene"><div class="kicker">03 · 容量三段 · web:shop-grid</div><h2>裝不下，就擋下。<br>還指名改用哪支。</h2>
+<div class="meter" id="meter">
+<div><b>3</b>sweet 最好看</div><div><b>12</b>soft 還可以</div>
+<div><b>24</b>hard 天花板</div><div><b>25</b>擋下 → ledger-list</div></div>
+<p class="mono" id="capmsg">放 3 件：sweet，剛剛好。</p>
+<p>過 soft 警告，過 hard 擋下，<span class="mono">escalateTo</span> 指名更大的積木。防 overflow，不靠感覺。</p></section>
+<section class="scene"><div class="kicker">04 · 一種引用寫法</div><h2>全部是型別化 UID。<br>裸 id 直接擋。</h2>
+<div class="refs">
+<div class="ref"><b>node:</b>card<br><b>web:</b>shop-grid<br><b>fx:</b>fx-spring</div>
+<div class="ref"><b>node:</b>recipe-boss-smite<br><b>node:</b>formula-bounce-decay<br>1,547 / 1,547 全解析</div></div>
+<p>特效保持簡單：最簡單的 FX 母體拉強度，節奏套公式，不寫死毫秒。31 支母體、645 條公式、61 張配方基底。</p></section>
+<section class="scene"><div class="kicker">05 · 先白模型，再風格</div><h2>結構不動，<br>換皮只換 token。</h2>
+<div class="skin">
+<div class="card a"><b>奶油深綠</b><span>同一組積木<br>同一種容量</span></div>
+<div class="card b"><b>深色</b><span>同一組積木<br>同一種狀態</span></div>
+<div class="card c"><b>冷藍</b><span>同一組積木<br>只換 token</span></div></div>
+<p>白模型決定下限——齊全、對齊、不溢出。風格與品味，決定上限。</p></section>
+<section class="scene"><div class="kicker">VERI SPINE · NULLNODE8</div><h2>拼裝，不用猜。</h2>
+<p class="big">662 積木 · 0 依賴 · Node ≥ 18</p>
+<p class="mono">git clone https://github.com/NULLNODE8/veri-spine.git<br>node veri.mjs stats</p>
+<p><strong>先白模型，再風格。</strong></p></section>
+</div>
+<div class="progress"><i id="prog"></i></div>
+<div class="dots" id="dots"></div>
+<p class="note">自動播放約 21 秒，播完停在結尾（零無限循環）。可暫停、重播、點幕次跳轉。數字出自 README 實查：662 件、74/74 母、shop-grid 3/12/24、nodeRef 1,547/1,547。</p>
+</div>
+<script>
+const scenes=[...document.querySelectorAll('.scene')];
+const durs=[2600,2600,3000,3400,3000,2800,4000];
+const labels=['開場','問題','662 積木','容量三段','nodeRef','換皮','結尾'];
+let cur=0,playing=true,timer=null,started=0,remain=durs[0];
+const dots=document.getElementById('dots'),prog=document.getElementById('prog'),playBtn=document.getElementById('play');
+labels.forEach((l,i)=>{const b=document.createElement('button');b.textContent=(i+1)+' '+l;b.onclick=()=>{show(i);restart()};dots.appendChild(b)});
+const dotBtns=[...dots.children];
+function countUp(){const el=document.getElementById('count');let n=0;el.textContent='0';
+ const iv=setInterval(()=>{n+=22;if(n>=662){n=662;clearInterval(iv)}el.textContent=n},36)}
+function capDemo(){const cells=[...document.querySelectorAll('#meter div')],msg=document.getElementById('capmsg');
+ const steps=[['hot','放 3 件：sweet，剛剛好。'],['warn','放 12 件：soft 上限，門禁警告。'],['hot','放 24 件：hard 天花板，還裝得下。'],['block','放 25 件：擋下，改用 web:ledger-list。']];
+ let i=0;const step=()=>{if(cur!==3)return;cells.forEach(c=>c.className='');cells[i].className=steps[i][0];msg.textContent=steps[i][1];i=(i+1)%4};
+ step();window._cap=setInterval(step,800)}
+function show(i){cur=Math.max(0,Math.min(scenes.length-1,i));
+ scenes.forEach((s,j)=>s.classList.toggle('active',j===cur));
+ dotBtns.forEach((b,j)=>b.classList.toggle('on',j===cur));
+ prog.style.width=((cur+1)/scenes.length*100)+'%';
+ clearInterval(window._cap);
+ if(cur===2)countUp(); if(cur===3)capDemo();}
+function schedule(ms){clearTimeout(timer);started=Date.now();remain=ms;
+ if(!playing)return;
+ timer=setTimeout(()=>{if(cur<scenes.length-1){show(cur+1);schedule(durs[cur])}
+  else{playing=false;playBtn.textContent='播放'}},ms)}
+function restart(){playing=true;playBtn.textContent='暫停';schedule(durs[cur])}
+playBtn.onclick=()=>{if(playing){playing=false;clearTimeout(timer);remain-=Date.now()-started;playBtn.textContent='播放'}
+ else{playing=true;playBtn.textContent='暫停';schedule(Math.max(remain,300))}};
+document.getElementById('replay').onclick=()=>{show(0);restart()};
+document.getElementById('prev').onclick=()=>{show(cur-1);restart()};
+document.getElementById('next').onclick=()=>{show(cur+1);restart()};
+const q=new URLSearchParams(location.search);
+show(Math.min(6,Math.max(0,parseInt(q.get('scene')||'0',10)||0)));
+if(q.get('still')==='1'){playing=false;playBtn.textContent='播放'}else schedule(durs[cur]);
+</script></body></html>
