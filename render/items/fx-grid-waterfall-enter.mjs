@@ -1,0 +1,7 @@
+// VERI render item fx:grid-waterfall-enter（來源 skeletons.mjs，entry 原文逐字，勿手改 marker 間）
+import { esc, money, list, placeholderFace, stepperHtml, youtubeIdOf, vcardOf } from '../helpers-main.mjs';
+export const id = 'grid-waterfall-enter';
+export const entry =
+/*ENTRY-BEGIN*/{ kind:'narrative', label:'逐格瀑布進場', strength:2, defDuration:460, targets:['gallery-grid'], source:'fxliba:grid-waterfall-enter 精選待晉升＋Calibration代工任務包028回交＋QA小修通過', wire:'waterfall-io',
+  params:[{key:'stagger',label:'對角間隔',min:25,max:90,step:5,def:55,unit:'ms'},{key:'rise',label:'落下距離',min:6,max:36,step:2,def:18,unit:'px'}],
+  css:'.fx-grid-waterfall-enter{--fx-wf-stagger:var(--p-stagger,55)} .fx-grid-waterfall-enter.fx-wf-armed .tile{opacity:0;visibility:hidden;transform:translateY(calc(var(--p-rise,18)*1px)) scale(.96)} .fx-grid-waterfall-enter.fx-wf-armed.fx-wf-play .tile{opacity:1;visibility:visible;transform:none;transition:opacity var(--d) cubic-bezier(.22,1,.36,1) var(--fx-wf-delay,0ms),transform var(--d) cubic-bezier(.22,1,.36,1) var(--fx-wf-delay,0ms),visibility 0s linear var(--fx-wf-delay,0ms)} .fx-grid-waterfall-enter .tile-btn{transition:transform 140ms cubic-bezier(.22,1,.36,1)} .fx-grid-waterfall-enter .tile-btn:active{transform:scale(.97)} @media(prefers-reduced-motion:reduce){.fx-grid-waterfall-enter.fx-wf-armed .tile{opacity:1;visibility:visible;transform:none;transition:none}}' }/*ENTRY-END*/;

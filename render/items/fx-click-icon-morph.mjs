@@ -1,0 +1,6 @@
+// VERI render item fx:click-icon-morph（來源 skeletons.mjs，entry 原文逐字，勿手改 marker 間）
+import { esc, money, list, placeholderFace, stepperHtml, youtubeIdOf, vcardOf } from '../helpers-main.mjs';
+export const id = 'click-icon-morph';
+export const entry =
+/*ENTRY-BEGIN*/{ kind:'ui', label:'選單圖示形變', strength:1, defDuration:240, source:'fxliba:click-icon-morph 核心候選', wire:'icon-morph',
+    css:'.fx-click-icon-morph .fx-burger{display:inline-block;position:relative;width:22px;height:16px;margin-right:8px;vertical-align:-2px} .fx-click-icon-morph .fx-burger i{position:absolute;left:0;width:22px;height:3px;border-radius:2px;background:currentColor;transition:transform var(--d) cubic-bezier(.22,1,.36,1),opacity var(--d) cubic-bezier(.22,1,.36,1)} .fx-click-icon-morph .fx-burger i:nth-child(1){top:0} .fx-click-icon-morph .fx-burger i:nth-child(2){top:6px} .fx-click-icon-morph .fx-burger i:nth-child(3){top:12px} .fx-click-icon-morph.fx-on .fx-burger i:nth-child(1){transform:translateY(6px) rotate(45deg)} .fx-click-icon-morph.fx-on .fx-burger i:nth-child(2){opacity:0;transform:scaleX(.2)} .fx-click-icon-morph.fx-on .fx-burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}' }/*ENTRY-END*/;

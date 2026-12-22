@@ -1,0 +1,9 @@
+// VERI render item web:form-steps（來源 skeletons.mjs，entry 原文逐字，勿手改 marker 間）
+import { esc, money, list, placeholderFace, stepperHtml, youtubeIdOf, vcardOf } from '../helpers-main.mjs';
+export const id = 'form-steps';
+export const entry =
+/*ENTRY-BEGIN*/{
+    label: '表單分步', slots: ['title', 'steps', 'cta', 'endpoint', 'successMsg', 'errorMsg'],
+    defaults: {"cta":"送出預約","endpoint":"","errorMsg":"送出失敗，請檢查網路後再試一次，或直接打電話到迪化店。","steps":[{"hint":"例：王小明","label":"姓名","required":"required","type":"text"},{"hint":"09 開頭，共 10 碼","label":"電話","required":"required","type":"tel"},{"hint":"寄確認信與提醒用","label":"電子信箱","required":"required","type":"email"},{"hint":"例：湖青帆布袋的尺寸","label":"想諮詢的商品","required":"","type":"text"}],"successMsg":"已收到，我們會在一個工作天內與你確認時段。","title":"預約到店諮詢"},
+    render: (s, x) => `<section class="sec form-steps" id="${s.id}"><h2>${esc(x.title)}</h2><form class="steps" data-wfs-form data-endpoint="${esc(x.endpoint || '')}" data-success="${esc(x.successMsg || '')}" data-error="${esc(x.errorMsg || '')}" naminglidate>${list(x.steps, (st, i) => `<label class="field"><span>${i + 1}. ${esc(st.label)}${st.required === 'required' ? ' *' : ''}</span><input name="f${i}" data-label="${esc(st.label)}"${/暱稱|姓名/.test(st.label) ? ' data-order-field="name"' : /聯絡|電話|手機|LINE|IG/i.test(st.label) ? ' data-order-field="contact"' : /末五碼/.test(st.label) ? ' data-order-field="last5"' : ''} type="${esc(['text','tel','email','number'].includes(st.type) ? st.type : 'text')}" placeholder="${esc(st.hint)}" ${st.required === 'required' ? 'required' : ''} autocomplete="${st.type === 'tel' ? 'tel' : st.type === 'email' ? 'email' : 'off'}"></label>`)}<label class="wfs-hp" aria-hidden="true">請勿填寫<input name="_hp" tabindex="-1" autocomplete="off"></label><button class="cta cta-inline" type="submit">${esc(x.cta)}</button><p class="form-status" role="status" aria-live="polite" hidden></p></form></section>`
+  }/*ENTRY-END*/;

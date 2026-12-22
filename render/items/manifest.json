@@ -1,0 +1,2949 @@
+{
+  "total": 368,
+  "items": [
+    {
+      "domain": "web",
+      "id": "hero-giant-type",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-hero-giant-type.mjs",
+      "order": 0
+    },
+    {
+      "domain": "web",
+      "id": "ledger-list",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-ledger-list.mjs",
+      "order": 1
+    },
+    {
+      "domain": "web",
+      "id": "wabisabi-blank",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-wabisabi-blank.mjs",
+      "order": 2
+    },
+    {
+      "domain": "web",
+      "id": "receipt-checkout",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-receipt-checkout.mjs",
+      "order": 3
+    },
+    {
+      "domain": "web",
+      "id": "data-anchor",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-data-anchor.mjs",
+      "order": 4
+    },
+    {
+      "domain": "web",
+      "id": "manga-panels",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-manga-panels.mjs",
+      "order": 5
+    },
+    {
+      "domain": "web",
+      "id": "swiss-grid",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-swiss-grid.mjs",
+      "order": 6
+    },
+    {
+      "domain": "web",
+      "id": "vertical-signage",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-vertical-signage.mjs",
+      "order": 7
+    },
+    {
+      "domain": "web",
+      "id": "timeline",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-timeline.mjs",
+      "order": 8
+    },
+    {
+      "domain": "web",
+      "id": "editorial-split",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-editorial-split.mjs",
+      "order": 9
+    },
+    {
+      "domain": "web",
+      "id": "empty-state",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-empty-state.mjs",
+      "order": 10
+    },
+    {
+      "domain": "web",
+      "id": "form-steps",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-form-steps.mjs",
+      "order": 11
+    },
+    {
+      "domain": "web",
+      "id": "price-table",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-price-table.mjs",
+      "order": 12
+    },
+    {
+      "domain": "web",
+      "id": "faq-list",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-faq-list.mjs",
+      "order": 13
+    },
+    {
+      "domain": "web",
+      "id": "gallery-grid",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-gallery-grid.mjs",
+      "order": 14
+    },
+    {
+      "domain": "web",
+      "id": "quote-wall",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-quote-wall.mjs",
+      "order": 15
+    },
+    {
+      "domain": "web",
+      "id": "countdown-banner",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-countdown-banner.mjs",
+      "order": 16
+    },
+    {
+      "domain": "web",
+      "id": "footer-cta",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-footer-cta.mjs",
+      "order": 17
+    },
+    {
+      "domain": "web",
+      "id": "article-list",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-article-list.mjs",
+      "order": 18
+    },
+    {
+      "domain": "web",
+      "id": "shop-grid",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-shop-grid.mjs",
+      "order": 19
+    },
+    {
+      "domain": "web",
+      "id": "article-body",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-article-body.mjs",
+      "order": 20
+    },
+    {
+      "domain": "web",
+      "id": "data-chart",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-data-chart.mjs",
+      "order": 21
+    },
+    {
+      "domain": "web",
+      "id": "booking",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-booking.mjs",
+      "order": 22
+    },
+    {
+      "domain": "web",
+      "id": "locations",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-locations.mjs",
+      "order": 23
+    },
+    {
+      "domain": "web",
+      "id": "notice-bar",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-notice-bar.mjs",
+      "order": 24
+    },
+    {
+      "domain": "web",
+      "id": "modal-dialog",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-modal-dialog.mjs",
+      "order": 25
+    },
+    {
+      "domain": "web",
+      "id": "login-demo",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-login-demo.mjs",
+      "order": 26
+    },
+    {
+      "domain": "web",
+      "id": "video-embed",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-video-embed.mjs",
+      "order": 27
+    },
+    {
+      "domain": "web",
+      "id": "audio-player",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-audio-player.mjs",
+      "order": 28
+    },
+    {
+      "domain": "web",
+      "id": "pricing-toggle",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-pricing-toggle.mjs",
+      "order": 29
+    },
+    {
+      "domain": "web",
+      "id": "team-members",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-team-members.mjs",
+      "order": 30
+    },
+    {
+      "domain": "web",
+      "id": "logo-wall",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-logo-wall.mjs",
+      "order": 31
+    },
+    {
+      "domain": "web",
+      "id": "works-list",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-works-list.mjs",
+      "order": 32
+    },
+    {
+      "domain": "web",
+      "id": "work-detail",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-work-detail.mjs",
+      "order": 33
+    },
+    {
+      "domain": "web",
+      "id": "site-search",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-site-search.mjs",
+      "order": 34
+    },
+    {
+      "domain": "web",
+      "id": "review-wall",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-review-wall.mjs",
+      "order": 35
+    },
+    {
+      "domain": "web",
+      "id": "process-steps",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-process-steps.mjs",
+      "order": 36
+    },
+    {
+      "domain": "web",
+      "id": "page-toc",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-page-toc.mjs",
+      "order": 37
+    },
+    {
+      "domain": "web",
+      "id": "newsletter",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-newsletter.mjs",
+      "order": 38
+    },
+    {
+      "domain": "web",
+      "id": "contact-card",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-contact-card.mjs",
+      "order": 39
+    },
+    {
+      "domain": "web",
+      "id": "comparison-table",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-comparison-table.mjs",
+      "order": 40
+    },
+    {
+      "domain": "web",
+      "id": "agenda",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-agenda.mjs",
+      "order": 41
+    },
+    {
+      "domain": "web",
+      "id": "guestbook-wall",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-guestbook-wall.mjs",
+      "order": 42
+    },
+    {
+      "domain": "web",
+      "id": "poll",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-poll.mjs",
+      "order": 43
+    },
+    {
+      "domain": "web",
+      "id": "fundraising-progress",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-fundraising-progress.mjs",
+      "order": 44
+    },
+    {
+      "domain": "web",
+      "id": "course-chapters",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-course-chapters.mjs",
+      "order": 45
+    },
+    {
+      "domain": "web",
+      "id": "download-list",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-download-list.mjs",
+      "order": 46
+    },
+    {
+      "domain": "web",
+      "id": "social-links",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-social-links.mjs",
+      "order": 47
+    },
+    {
+      "domain": "web",
+      "id": "coupon-code",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-coupon-code.mjs",
+      "order": 48
+    },
+    {
+      "domain": "web",
+      "id": "lucky-draw",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-lucky-draw.mjs",
+      "order": 49
+    },
+    {
+      "domain": "web",
+      "id": "member-tiers",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-member-tiers.mjs",
+      "order": 50
+    },
+    {
+      "domain": "web",
+      "id": "store-inventory",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-store-inventory.mjs",
+      "order": 51
+    },
+    {
+      "domain": "web",
+      "id": "event-roster",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-event-roster.mjs",
+      "order": 52
+    },
+    {
+      "domain": "web",
+      "id": "type-specimen",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-type-specimen.mjs",
+      "order": 53
+    },
+    {
+      "domain": "web",
+      "id": "weather-card",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-weather-card.mjs",
+      "order": 54
+    },
+    {
+      "domain": "web",
+      "id": "unit-converter",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-unit-converter.mjs",
+      "order": 55
+    },
+    {
+      "domain": "web",
+      "id": "pomodoro-timer",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-pomodoro-timer.mjs",
+      "order": 56
+    },
+    {
+      "domain": "web",
+      "id": "password-tool",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-password-tool.mjs",
+      "order": 57
+    },
+    {
+      "domain": "web",
+      "id": "qr-display",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-qr-display.mjs",
+      "order": 58
+    },
+    {
+      "domain": "web",
+      "id": "calendar-month",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-calendar-month.mjs",
+      "order": 59
+    },
+    {
+      "domain": "web",
+      "id": "breadcrumb-nav",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-breadcrumb-nav.mjs",
+      "order": 60
+    },
+    {
+      "domain": "web",
+      "id": "tabs-panel",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-tabs-panel.mjs",
+      "order": 61
+    },
+    {
+      "domain": "web",
+      "id": "carousel",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-carousel.mjs",
+      "order": 62
+    },
+    {
+      "domain": "web",
+      "id": "share-actions",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-share-actions.mjs",
+      "order": 63
+    },
+    {
+      "domain": "web",
+      "id": "related-articles",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-related-articles.mjs",
+      "order": 64
+    },
+    {
+      "domain": "web",
+      "id": "author-card",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-author-card.mjs",
+      "order": 65
+    },
+    {
+      "domain": "web",
+      "id": "sidebar-nav",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-sidebar-nav.mjs",
+      "order": 66
+    },
+    {
+      "domain": "web",
+      "id": "back-to-top",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-back-to-top.mjs",
+      "order": 67
+    },
+    {
+      "domain": "web",
+      "id": "filter-sidebar",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-filter-sidebar.mjs",
+      "order": 68
+    },
+    {
+      "domain": "web",
+      "id": "wishlist-grid",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-wishlist-grid.mjs",
+      "order": 69
+    },
+    {
+      "domain": "web",
+      "id": "quick-view",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-quick-view.mjs",
+      "order": 70
+    },
+    {
+      "domain": "web",
+      "id": "before-after",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-before-after.mjs",
+      "order": 71
+    },
+    {
+      "domain": "web",
+      "id": "recent-viewed",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-recent-viewed.mjs",
+      "order": 72
+    },
+    {
+      "domain": "web",
+      "id": "search-suggest",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-search-suggest.mjs",
+      "order": 73
+    },
+    {
+      "domain": "web",
+      "id": "font-size-switcher",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-font-size-switcher.mjs",
+      "order": 74
+    },
+    {
+      "domain": "web",
+      "id": "marquee-notice",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-marquee-notice.mjs",
+      "order": 75
+    },
+    {
+      "domain": "web",
+      "id": "hotspot-image",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-hotspot-image.mjs",
+      "order": 76
+    },
+    {
+      "domain": "web",
+      "id": "notification-center",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-notification-center.mjs",
+      "order": 77
+    },
+    {
+      "domain": "web",
+      "id": "checkout-steps",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-checkout-steps.mjs",
+      "order": 78
+    },
+    {
+      "domain": "web",
+      "id": "order-tracking",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-order-tracking.mjs",
+      "order": 79
+    },
+    {
+      "domain": "web",
+      "id": "support-chat",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-support-chat.mjs",
+      "order": 80
+    },
+    {
+      "domain": "web",
+      "id": "file-upload",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-file-upload.mjs",
+      "order": 81
+    },
+    {
+      "domain": "web",
+      "id": "member-center",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-member-center.mjs",
+      "order": 82
+    },
+    {
+      "domain": "web",
+      "id": "badge-wall",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-badge-wall.mjs",
+      "order": 83
+    },
+    {
+      "domain": "web",
+      "id": "signature-pad",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-signature-pad.mjs",
+      "order": 84
+    },
+    {
+      "domain": "web",
+      "id": "legal-page",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-legal-page.mjs",
+      "order": 85
+    },
+    {
+      "domain": "web",
+      "id": "booking-calendar",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-booking-calendar.mjs",
+      "order": 86
+    },
+    {
+      "domain": "web",
+      "id": "points-redeem",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-points-redeem.mjs",
+      "order": 87
+    },
+    {
+      "domain": "web",
+      "id": "gift-card",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-gift-card.mjs",
+      "order": 88
+    },
+    {
+      "domain": "web",
+      "id": "address-book",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-address-book.mjs",
+      "order": 89
+    },
+    {
+      "domain": "web",
+      "id": "invoice-lookup",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-invoice-lookup.mjs",
+      "order": 90
+    },
+    {
+      "domain": "web",
+      "id": "repair-tracking",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-repair-tracking.mjs",
+      "order": 91
+    },
+    {
+      "domain": "web",
+      "id": "live-preview",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-live-preview.mjs",
+      "order": 92
+    },
+    {
+      "domain": "web",
+      "id": "course-playlist",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-course-playlist.mjs",
+      "order": 93
+    },
+    {
+      "domain": "web",
+      "id": "ticket-pass",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-ticket-pass.mjs",
+      "order": 94
+    },
+    {
+      "domain": "web",
+      "id": "seat-picker",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-seat-picker.mjs",
+      "order": 95
+    },
+    {
+      "domain": "web",
+      "id": "restaurant-menu",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-restaurant-menu.mjs",
+      "order": 96
+    },
+    {
+      "domain": "web",
+      "id": "room-booking",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-room-booking.mjs",
+      "order": 97
+    },
+    {
+      "domain": "web",
+      "id": "note-block",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-note-block.mjs",
+      "order": 98
+    },
+    {
+      "domain": "web",
+      "id": "card-list",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-card-list.mjs",
+      "order": 99
+    },
+    {
+      "domain": "web",
+      "id": "settings-panel",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-settings-panel.mjs",
+      "order": 100
+    },
+    {
+      "domain": "web",
+      "id": "toast-stack",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-toast-stack.mjs",
+      "order": 101
+    },
+    {
+      "domain": "web",
+      "id": "icon-row",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-icon-row.mjs",
+      "order": 102
+    },
+    {
+      "domain": "web",
+      "id": "message-list",
+      "source": "main-web",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/web-message-list.mjs",
+      "order": 103
+    },
+    {
+      "domain": "web",
+      "id": "site-header",
+      "source": "common",
+      "sourceFile": "skeletons-common.mjs",
+      "file": "items/web-site-header.mjs",
+      "order": 104
+    },
+    {
+      "domain": "web",
+      "id": "site-footer",
+      "source": "common",
+      "sourceFile": "skeletons-common.mjs",
+      "file": "items/web-site-footer.mjs",
+      "order": 105
+    },
+    {
+      "domain": "web",
+      "id": "pagination",
+      "source": "common",
+      "sourceFile": "skeletons-common.mjs",
+      "file": "items/web-pagination.mjs",
+      "order": 106
+    },
+    {
+      "domain": "web",
+      "id": "data-table",
+      "source": "common",
+      "sourceFile": "skeletons-common.mjs",
+      "file": "items/web-data-table.mjs",
+      "order": 107
+    },
+    {
+      "domain": "web",
+      "id": "drawer-sheet",
+      "source": "common",
+      "sourceFile": "skeletons-common.mjs",
+      "file": "items/web-drawer-sheet.mjs",
+      "order": 108
+    },
+    {
+      "domain": "web",
+      "id": "form-field-set",
+      "source": "common",
+      "sourceFile": "skeletons-common.mjs",
+      "file": "items/web-form-field-set.mjs",
+      "order": 109
+    },
+    {
+      "domain": "web",
+      "id": "state-block",
+      "source": "common",
+      "sourceFile": "skeletons-common.mjs",
+      "file": "items/web-state-block.mjs",
+      "order": 110
+    },
+    {
+      "domain": "web",
+      "id": "sticky-action-bar",
+      "source": "common",
+      "sourceFile": "skeletons-common.mjs",
+      "file": "items/web-sticky-action-bar.mjs",
+      "order": 111
+    },
+    {
+      "domain": "web",
+      "id": "cart-drawer",
+      "source": "commerce",
+      "sourceFile": "skeletons-commerce.mjs",
+      "file": "items/web-cart-drawer.mjs",
+      "order": 112
+    },
+    {
+      "domain": "web",
+      "id": "product-detail",
+      "source": "commerce",
+      "sourceFile": "skeletons-commerce.mjs",
+      "file": "items/web-product-detail.mjs",
+      "order": 113
+    },
+    {
+      "domain": "web",
+      "id": "variant-picker",
+      "source": "commerce",
+      "sourceFile": "skeletons-commerce.mjs",
+      "file": "items/web-variant-picker.mjs",
+      "order": 114
+    },
+    {
+      "domain": "web",
+      "id": "sort-bar",
+      "source": "commerce",
+      "sourceFile": "skeletons-commerce.mjs",
+      "file": "items/web-sort-bar.mjs",
+      "order": 115
+    },
+    {
+      "domain": "web",
+      "id": "price-range-filter",
+      "source": "commerce",
+      "sourceFile": "skeletons-commerce.mjs",
+      "file": "items/web-price-range-filter.mjs",
+      "order": 116
+    },
+    {
+      "domain": "web",
+      "id": "stock-badge",
+      "source": "commerce",
+      "sourceFile": "skeletons-commerce.mjs",
+      "file": "items/web-stock-badge.mjs",
+      "order": 117
+    },
+    {
+      "domain": "web",
+      "id": "order-confirmation",
+      "source": "commerce",
+      "sourceFile": "skeletons-commerce.mjs",
+      "file": "items/web-order-confirmation.mjs",
+      "order": 118
+    },
+    {
+      "domain": "web",
+      "id": "return-policy-block",
+      "source": "commerce",
+      "sourceFile": "skeletons-commerce.mjs",
+      "file": "items/web-return-policy-block.mjs",
+      "order": 119
+    },
+    {
+      "domain": "web",
+      "id": "menu-category-nav",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-menu-category-nav.mjs",
+      "order": 120
+    },
+    {
+      "domain": "web",
+      "id": "dish-detail",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-dish-detail.mjs",
+      "order": 121
+    },
+    {
+      "domain": "web",
+      "id": "order-summary-bar",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-order-summary-bar.mjs",
+      "order": 122
+    },
+    {
+      "domain": "web",
+      "id": "pickup-time-picker",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-pickup-time-picker.mjs",
+      "order": 123
+    },
+    {
+      "domain": "web",
+      "id": "dietary-filter",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-dietary-filter.mjs",
+      "order": 124
+    },
+    {
+      "domain": "web",
+      "id": "queue-status",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-queue-status.mjs",
+      "order": 125
+    },
+    {
+      "domain": "web",
+      "id": "groupbuy-deadline",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-groupbuy-deadline.mjs",
+      "order": 126
+    },
+    {
+      "domain": "web",
+      "id": "task-queue",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-task-queue.mjs",
+      "order": 127
+    },
+    {
+      "domain": "web",
+      "id": "bulk-action-bar",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-bulk-action-bar.mjs",
+      "order": 128
+    },
+    {
+      "domain": "web",
+      "id": "audit-log",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-audit-log.mjs",
+      "order": 129
+    },
+    {
+      "domain": "web",
+      "id": "role-permissions",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-role-permissions.mjs",
+      "order": 130
+    },
+    {
+      "domain": "web",
+      "id": "approval-queue",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-approval-queue.mjs",
+      "order": 131
+    },
+    {
+      "domain": "web",
+      "id": "import-export",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-import-export.mjs",
+      "order": 132
+    },
+    {
+      "domain": "web",
+      "id": "detail-drawer-admin",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-detail-drawer-admin.mjs",
+      "order": 133
+    },
+    {
+      "domain": "web",
+      "id": "trust-badges",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-trust-badges.mjs",
+      "order": 134
+    },
+    {
+      "domain": "web",
+      "id": "case-metrics-band",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-case-metrics-band.mjs",
+      "order": 135
+    },
+    {
+      "domain": "web",
+      "id": "sticky-cta-bar",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-sticky-cta-bar.mjs",
+      "order": 136
+    },
+    {
+      "domain": "web",
+      "id": "gallery-lightbox",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-gallery-lightbox.mjs",
+      "order": 137
+    },
+    {
+      "domain": "web",
+      "id": "process-timeline",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-process-timeline.mjs",
+      "order": 138
+    },
+    {
+      "domain": "web",
+      "id": "price-compare-mini",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-price-compare-mini.mjs",
+      "order": 139
+    },
+    {
+      "domain": "web",
+      "id": "time-slot-picker",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-time-slot-picker.mjs",
+      "order": 140
+    },
+    {
+      "domain": "web",
+      "id": "staff-picker",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-staff-picker.mjs",
+      "order": 141
+    },
+    {
+      "domain": "web",
+      "id": "service-menu",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-service-menu.mjs",
+      "order": 142
+    },
+    {
+      "domain": "web",
+      "id": "booking-summary",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-booking-summary.mjs",
+      "order": 143
+    },
+    {
+      "domain": "web",
+      "id": "reminder-settings",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-reminder-settings.mjs",
+      "order": 144
+    },
+    {
+      "domain": "web",
+      "id": "waitlist-block",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-waitlist-block.mjs",
+      "order": 145
+    },
+    {
+      "domain": "web",
+      "id": "ticket-tier-picker",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-ticket-tier-picker.mjs",
+      "order": 146
+    },
+    {
+      "domain": "web",
+      "id": "fee-disclosure",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-fee-disclosure.mjs",
+      "order": 147
+    },
+    {
+      "domain": "web",
+      "id": "checkin-qr",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-checkin-qr.mjs",
+      "order": 148
+    },
+    {
+      "domain": "web",
+      "id": "speaker-grid",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-speaker-grid.mjs",
+      "order": 149
+    },
+    {
+      "domain": "web",
+      "id": "sponsor-wall",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-sponsor-wall.mjs",
+      "order": 150
+    },
+    {
+      "domain": "web",
+      "id": "refund-policy-block",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-refund-policy-block.mjs",
+      "order": 151
+    },
+    {
+      "domain": "web",
+      "id": "reading-progress",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-reading-progress.mjs",
+      "order": 152
+    },
+    {
+      "domain": "web",
+      "id": "paywall-block",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-paywall-block.mjs",
+      "order": 153
+    },
+    {
+      "domain": "web",
+      "id": "bookmark-list",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-bookmark-list.mjs",
+      "order": 154
+    },
+    {
+      "domain": "web",
+      "id": "series-nav",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-series-nav.mjs",
+      "order": 155
+    },
+    {
+      "domain": "web",
+      "id": "comment-thread",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-comment-thread.mjs",
+      "order": 156
+    },
+    {
+      "domain": "web",
+      "id": "highlight-share",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-highlight-share.mjs",
+      "order": 157
+    },
+    {
+      "domain": "web",
+      "id": "date-range-picker",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-date-range-picker.mjs",
+      "order": 158
+    },
+    {
+      "domain": "web",
+      "id": "kpi-delta-card",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-kpi-delta-card.mjs",
+      "order": 159
+    },
+    {
+      "domain": "web",
+      "id": "chart-legend-toggle",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-chart-legend-toggle.mjs",
+      "order": 160
+    },
+    {
+      "domain": "web",
+      "id": "methodology-note",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-methodology-note.mjs",
+      "order": 161
+    },
+    {
+      "domain": "web",
+      "id": "drilldown-table",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-drilldown-table.mjs",
+      "order": 162
+    },
+    {
+      "domain": "web",
+      "id": "export-menu",
+      "source": "calibration52",
+      "sourceFile": "skeletons-calibration52.mjs",
+      "file": "items/web-export-menu.mjs",
+      "order": 163
+    },
+    {
+      "domain": "web",
+      "id": "commerce-last5-verify",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-commerce-last5-verify.mjs",
+      "order": 164
+    },
+    {
+      "domain": "web",
+      "id": "commerce-order-lookup",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-commerce-order-lookup.mjs",
+      "order": 165
+    },
+    {
+      "domain": "web",
+      "id": "commerce-limit-meter",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-commerce-limit-meter.mjs",
+      "order": 166
+    },
+    {
+      "domain": "web",
+      "id": "meme-caption-editor",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-meme-caption-editor.mjs",
+      "order": 167
+    },
+    {
+      "domain": "web",
+      "id": "meme-sticker-picker",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-meme-sticker-picker.mjs",
+      "order": 168
+    },
+    {
+      "domain": "web",
+      "id": "meme-style-presets",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-meme-style-presets.mjs",
+      "order": 169
+    },
+    {
+      "domain": "web",
+      "id": "scenebuilder-scene-timeline",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-scenebuilder-scene-timeline.mjs",
+      "order": 170
+    },
+    {
+      "domain": "web",
+      "id": "scenebuilder-award-reveal",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-scenebuilder-award-reveal.mjs",
+      "order": 171
+    },
+    {
+      "domain": "web",
+      "id": "scenebuilder-stamp-wall",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-scenebuilder-stamp-wall.mjs",
+      "order": 172
+    },
+    {
+      "domain": "web",
+      "id": "commerce-admin-queue",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-commerce-admin-queue.mjs",
+      "order": 173
+    },
+    {
+      "domain": "web",
+      "id": "commerce-order-status-list",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-commerce-order-status-list.mjs",
+      "order": 174
+    },
+    {
+      "domain": "web",
+      "id": "commerce-payment-reconcile",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-commerce-payment-reconcile.mjs",
+      "order": 175
+    },
+    {
+      "domain": "web",
+      "id": "commerce-purchase-list",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-commerce-purchase-list.mjs",
+      "order": 176
+    },
+    {
+      "domain": "web",
+      "id": "commerce-shipping-export",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-commerce-shipping-export.mjs",
+      "order": 177
+    },
+    {
+      "domain": "web",
+      "id": "commerce-shortage-refund",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-commerce-shortage-refund.mjs",
+      "order": 178
+    },
+    {
+      "domain": "web",
+      "id": "meme-toolbar",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-meme-toolbar.mjs",
+      "order": 179
+    },
+    {
+      "domain": "web",
+      "id": "meme-tool-drawer",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-meme-tool-drawer.mjs",
+      "order": 180
+    },
+    {
+      "domain": "web",
+      "id": "meme-layer-list",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-meme-layer-list.mjs",
+      "order": 181
+    },
+    {
+      "domain": "web",
+      "id": "meme-export-sheet",
+      "source": "extract",
+      "sourceFile": "skeletons-extract.mjs",
+      "file": "items/web-meme-export-sheet.mjs",
+      "order": 182
+    },
+    {
+      "domain": "fx",
+      "id": "reveal-up",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-reveal-up.mjs",
+      "order": 183
+    },
+    {
+      "domain": "fx",
+      "id": "press-feedback",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-press-feedback.mjs",
+      "order": 184
+    },
+    {
+      "domain": "fx",
+      "id": "tabular-swap",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-tabular-swap.mjs",
+      "order": 185
+    },
+    {
+      "domain": "fx",
+      "id": "thermal-receipt",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-thermal-receipt.mjs",
+      "order": 186
+    },
+    {
+      "domain": "fx",
+      "id": "stamp-drop",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-stamp-drop.mjs",
+      "order": 187
+    },
+    {
+      "domain": "fx",
+      "id": "toast-rise",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-toast-rise.mjs",
+      "order": 188
+    },
+    {
+      "domain": "fx",
+      "id": "progress-transform",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-progress-transform.mjs",
+      "order": 189
+    },
+    {
+      "domain": "fx",
+      "id": "liquid-glider",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-liquid-glider.mjs",
+      "order": 190
+    },
+    {
+      "domain": "fx",
+      "id": "click-stepper",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-click-stepper.mjs",
+      "order": 191
+    },
+    {
+      "domain": "fx",
+      "id": "cascade-in",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-cascade-in.mjs",
+      "order": 192
+    },
+    {
+      "domain": "fx",
+      "id": "hover-lift",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-hover-lift.mjs",
+      "order": 193
+    },
+    {
+      "domain": "fx",
+      "id": "underline-draw",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-underline-draw.mjs",
+      "order": 194
+    },
+    {
+      "domain": "fx",
+      "id": "fade-in",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-fade-in.mjs",
+      "order": 195
+    },
+    {
+      "domain": "fx",
+      "id": "slide-left",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-slide-left.mjs",
+      "order": 196
+    },
+    {
+      "domain": "fx",
+      "id": "scale-in",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-scale-in.mjs",
+      "order": 197
+    },
+    {
+      "domain": "fx",
+      "id": "blur-in",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-blur-in.mjs",
+      "order": 198
+    },
+    {
+      "domain": "fx",
+      "id": "skew-in",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-skew-in.mjs",
+      "order": 199
+    },
+    {
+      "domain": "fx",
+      "id": "rotate-in",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-rotate-in.mjs",
+      "order": 200
+    },
+    {
+      "domain": "fx",
+      "id": "color-shift",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-color-shift.mjs",
+      "order": 201
+    },
+    {
+      "domain": "fx",
+      "id": "border-draw",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-border-draw.mjs",
+      "order": 202
+    },
+    {
+      "domain": "fx",
+      "id": "shadow-lift",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-shadow-lift.mjs",
+      "order": 203
+    },
+    {
+      "domain": "fx",
+      "id": "marquee-once",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-marquee-once.mjs",
+      "order": 204
+    },
+    {
+      "domain": "fx",
+      "id": "clip-reveal",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-clip-reveal.mjs",
+      "order": 205
+    },
+    {
+      "domain": "fx",
+      "id": "magnetic-hover",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-magnetic-hover.mjs",
+      "order": 206
+    },
+    {
+      "domain": "fx",
+      "id": "notification-bell-swing",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-notification-bell-swing.mjs",
+      "order": 207
+    },
+    {
+      "domain": "fx",
+      "id": "long-press-ring",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-long-press-ring.mjs",
+      "order": 208
+    },
+    {
+      "domain": "fx",
+      "id": "click-expand-inline",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-click-expand-inline.mjs",
+      "order": 209
+    },
+    {
+      "domain": "fx",
+      "id": "click-icon-morph",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-click-icon-morph.mjs",
+      "order": 210
+    },
+    {
+      "domain": "fx",
+      "id": "click-toggle-morph",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-click-toggle-morph.mjs",
+      "order": 211
+    },
+    {
+      "domain": "fx",
+      "id": "cascade-enter",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-cascade-enter.mjs",
+      "order": 212
+    },
+    {
+      "domain": "fx",
+      "id": "mask-rise-enter",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-mask-rise-enter.mjs",
+      "order": 213
+    },
+    {
+      "domain": "fx",
+      "id": "enter-clip-circle",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-enter-clip-circle.mjs",
+      "order": 214
+    },
+    {
+      "domain": "fx",
+      "id": "glass-edge-light",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-glass-edge-light.mjs",
+      "order": 215
+    },
+    {
+      "domain": "fx",
+      "id": "skeleton-screen",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-skeleton-screen.mjs",
+      "order": 216
+    },
+    {
+      "domain": "fx",
+      "id": "paper-grain",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-paper-grain.mjs",
+      "order": 217
+    },
+    {
+      "domain": "fx",
+      "id": "vignette-focus",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-vignette-focus.mjs",
+      "order": 218
+    },
+    {
+      "domain": "fx",
+      "id": "edge-fade-mask",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-edge-fade-mask.mjs",
+      "order": 219
+    },
+    {
+      "domain": "fx",
+      "id": "specular-beam",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-specular-beam.mjs",
+      "order": 220
+    },
+    {
+      "domain": "fx",
+      "id": "icon-shift-hover",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-icon-shift-hover.mjs",
+      "order": 221
+    },
+    {
+      "domain": "fx",
+      "id": "chip-invert-hover",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-chip-invert-hover.mjs",
+      "order": 222
+    },
+    {
+      "domain": "fx",
+      "id": "fallback-reveal",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-fallback-reveal.mjs",
+      "order": 223
+    },
+    {
+      "domain": "fx",
+      "id": "portrait-blurfill",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-portrait-blurfill.mjs",
+      "order": 224
+    },
+    {
+      "domain": "fx",
+      "id": "toolbar-flip",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-toolbar-flip.mjs",
+      "order": 225
+    },
+    {
+      "domain": "fx",
+      "id": "focus-ring-travel",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-focus-ring-travel.mjs",
+      "order": 226
+    },
+    {
+      "domain": "fx",
+      "id": "dual-easing",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-dual-easing.mjs",
+      "order": 227
+    },
+    {
+      "domain": "fx",
+      "id": "velocity-projection",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-velocity-projection.mjs",
+      "order": 228
+    },
+    {
+      "domain": "fx",
+      "id": "photo-reel",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-photo-reel.mjs",
+      "order": 229
+    },
+    {
+      "domain": "fx",
+      "id": "scrollspy-rail",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-scrollspy-rail.mjs",
+      "order": 230
+    },
+    {
+      "domain": "fx",
+      "id": "card-stack-scroll",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-card-stack-scroll.mjs",
+      "order": 231
+    },
+    {
+      "domain": "fx",
+      "id": "tracking-title",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-tracking-title.mjs",
+      "order": 232
+    },
+    {
+      "domain": "fx",
+      "id": "mask-text-reveal",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-mask-text-reveal.mjs",
+      "order": 233
+    },
+    {
+      "domain": "fx",
+      "id": "caption-karaoke",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-caption-karaoke.mjs",
+      "order": 234
+    },
+    {
+      "domain": "fx",
+      "id": "activity-ribbon-scrub",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-activity-ribbon-scrub.mjs",
+      "order": 235
+    },
+    {
+      "domain": "fx",
+      "id": "shared-element",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-shared-element.mjs",
+      "order": 236
+    },
+    {
+      "domain": "fx",
+      "id": "push-page-x",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-push-page-x.mjs",
+      "order": 237
+    },
+    {
+      "domain": "fx",
+      "id": "eye-visibility-toggle",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-eye-visibility-toggle.mjs",
+      "order": 238
+    },
+    {
+      "domain": "fx",
+      "id": "avatar-tooltip-tilt",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-avatar-tooltip-tilt.mjs",
+      "order": 239
+    },
+    {
+      "domain": "fx",
+      "id": "layered-parallax",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-layered-parallax.mjs",
+      "order": 240
+    },
+    {
+      "domain": "fx",
+      "id": "kinetic-weight",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-kinetic-weight.mjs",
+      "order": 241
+    },
+    {
+      "domain": "fx",
+      "id": "command-palette-enter",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-command-palette-enter.mjs",
+      "order": 242
+    },
+    {
+      "domain": "fx",
+      "id": "fluid-sheet",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-fluid-sheet.mjs",
+      "order": 243
+    },
+    {
+      "domain": "fx",
+      "id": "parallax-slow",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-parallax-slow.mjs",
+      "order": 244
+    },
+    {
+      "domain": "fx",
+      "id": "route-progress-bar",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-route-progress-bar.mjs",
+      "order": 245
+    },
+    {
+      "domain": "fx",
+      "id": "bubble-enter",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-bubble-enter.mjs",
+      "order": 246
+    },
+    {
+      "domain": "fx",
+      "id": "delete-swallow-undo",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-delete-swallow-undo.mjs",
+      "order": 247
+    },
+    {
+      "domain": "fx",
+      "id": "image-luma-label",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-image-luma-label.mjs",
+      "order": 248
+    },
+    {
+      "domain": "fx",
+      "id": "hotspot-marker-info",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-hotspot-marker-info.mjs",
+      "order": 249
+    },
+    {
+      "domain": "fx",
+      "id": "css-scroll-timeline",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-css-scroll-timeline.mjs",
+      "order": 250
+    },
+    {
+      "domain": "fx",
+      "id": "flip-layout",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-flip-layout.mjs",
+      "order": 251
+    },
+    {
+      "domain": "fx",
+      "id": "overscroll-rubber",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-overscroll-rubber.mjs",
+      "order": 252
+    },
+    {
+      "domain": "fx",
+      "id": "particle-rays-aperture-limited",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-particle-rays-aperture-limited.mjs",
+      "order": 253
+    },
+    {
+      "domain": "fx",
+      "id": "enter-caption-bar",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-enter-caption-bar.mjs",
+      "order": 254
+    },
+    {
+      "domain": "fx",
+      "id": "delete-undo-pill",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-delete-undo-pill.mjs",
+      "order": 255
+    },
+    {
+      "domain": "fx",
+      "id": "magnifier",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-magnifier.mjs",
+      "order": 256
+    },
+    {
+      "domain": "fx",
+      "id": "hover-intent-delay",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-hover-intent-delay.mjs",
+      "order": 257
+    },
+    {
+      "domain": "fx",
+      "id": "scroll-expand-media",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-scroll-expand-media.mjs",
+      "order": 258
+    },
+    {
+      "domain": "fx",
+      "id": "counter-roll",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-counter-roll.mjs",
+      "order": 259
+    },
+    {
+      "domain": "fx",
+      "id": "grid-density-toggle",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-grid-density-toggle.mjs",
+      "order": 260
+    },
+    {
+      "domain": "fx",
+      "id": "physics-magnetic-field",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-physics-magnetic-field.mjs",
+      "order": 261
+    },
+    {
+      "domain": "fx",
+      "id": "border-glow",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-border-glow.mjs",
+      "order": 262
+    },
+    {
+      "domain": "fx",
+      "id": "grid-waterfall-enter",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-grid-waterfall-enter.mjs",
+      "order": 263
+    },
+    {
+      "domain": "fx",
+      "id": "focus-return-dialog",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-focus-return-dialog.mjs",
+      "order": 264
+    },
+    {
+      "domain": "fx",
+      "id": "search-expand-icon",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-search-expand-icon.mjs",
+      "order": 265
+    },
+    {
+      "domain": "fx",
+      "id": "grayscale-color-hover",
+      "source": "main-fx",
+      "sourceFile": "skeletons.mjs",
+      "file": "items/fx-grayscale-color-hover.mjs",
+      "order": 266
+    },
+    {
+      "domain": "fx",
+      "id": "coverflow-wheel",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-coverflow-wheel.mjs",
+      "order": 267
+    },
+    {
+      "domain": "fx",
+      "id": "inertia-scroll",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-inertia-scroll.mjs",
+      "order": 268
+    },
+    {
+      "domain": "fx",
+      "id": "island-copy",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-island-copy.mjs",
+      "order": 269
+    },
+    {
+      "domain": "fx",
+      "id": "magnet-guide",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-magnet-guide.mjs",
+      "order": 270
+    },
+    {
+      "domain": "fx",
+      "id": "mistap-suppress",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-mistap-suppress.mjs",
+      "order": 271
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-hold-sweetspot",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-hold-sweetspot.mjs",
+      "order": 272
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-rhythm-golden",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-rhythm-golden.mjs",
+      "order": 273
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-wax-seal-hold",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-wax-seal-hold.mjs",
+      "order": 274
+    },
+    {
+      "domain": "fx",
+      "id": "precision-fader",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-precision-fader.mjs",
+      "order": 275
+    },
+    {
+      "domain": "fx",
+      "id": "typo-modular-scale",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-typo-modular-scale.mjs",
+      "order": 276
+    },
+    {
+      "domain": "fx",
+      "id": "x-receipt-eject",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-x-receipt-eject.mjs",
+      "order": 277
+    },
+    {
+      "domain": "fx",
+      "id": "color-anchor-text",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-color-anchor-text.mjs",
+      "order": 278
+    },
+    {
+      "domain": "fx",
+      "id": "rea-font-proportion",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-rea-font-proportion.mjs",
+      "order": 279
+    },
+    {
+      "domain": "fx",
+      "id": "typo-abbr-underline",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-typo-abbr-underline.mjs",
+      "order": 280
+    },
+    {
+      "domain": "fx",
+      "id": "typo-allcaps-tracking",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-typo-allcaps-tracking.mjs",
+      "order": 281
+    },
+    {
+      "domain": "fx",
+      "id": "typo-axis-label",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-typo-axis-label.mjs",
+      "order": 282
+    },
+    {
+      "domain": "fx",
+      "id": "typo-badge-text",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-typo-badge-text.mjs",
+      "order": 283
+    },
+    {
+      "domain": "fx",
+      "id": "typo-baseline-grid",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-typo-baseline-grid.mjs",
+      "order": 284
+    },
+    {
+      "domain": "fx",
+      "id": "typo-breadcrumb",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-typo-breadcrumb.mjs",
+      "order": 285
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-event-dot-preview",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-event-dot-preview.mjs",
+      "order": 286
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-heart-thump-btn",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-heart-thump-btn.mjs",
+      "order": 287
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-player-quote",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-player-quote.mjs",
+      "order": 288
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-emotion-dot-glow",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-emotion-dot-glow.mjs",
+      "order": 289
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-galaxy-hover-dim",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-galaxy-hover-dim.mjs",
+      "order": 290
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-reticle-framing",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-reticle-framing.mjs",
+      "order": 291
+    },
+    {
+      "domain": "fx",
+      "id": "x-fisheye-dock",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-x-fisheye-dock.mjs",
+      "order": 292
+    },
+    {
+      "domain": "fx",
+      "id": "anime-stagger-center",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-anime-stagger-center.mjs",
+      "order": 293
+    },
+    {
+      "domain": "fx",
+      "id": "danmaku-lane-track",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-danmaku-lane-track.mjs",
+      "order": 294
+    },
+    {
+      "domain": "fx",
+      "id": "glass-degrade",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-glass-degrade.mjs",
+      "order": 295
+    },
+    {
+      "domain": "fx",
+      "id": "hero-glass-header",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-hero-glass-header.mjs",
+      "order": 296
+    },
+    {
+      "domain": "fx",
+      "id": "locked-camera",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-locked-camera.mjs",
+      "order": 297
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-golden-rain",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-golden-rain.mjs",
+      "order": 298
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-synth-audio",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-synth-audio.mjs",
+      "order": 299
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-theme-palettes",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-theme-palettes.mjs",
+      "order": 300
+    },
+    {
+      "domain": "fx",
+      "id": "seasonal-particles",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-seasonal-particles.mjs",
+      "order": 301
+    },
+    {
+      "domain": "fx",
+      "id": "skeleton-shimmer",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-skeleton-shimmer.mjs",
+      "order": 302
+    },
+    {
+      "domain": "fx",
+      "id": "danmaku-collision-guard",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-danmaku-collision-guard.mjs",
+      "order": 303
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-codex-tabs",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-codex-tabs.mjs",
+      "order": 304
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-honors-wall",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-honors-wall.mjs",
+      "order": 305
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-hud-score",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-hud-score.mjs",
+      "order": 306
+    },
+    {
+      "domain": "fx",
+      "id": "panel-egg-fan-layout",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-panel-egg-fan-layout.mjs",
+      "order": 307
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-card-formats",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-card-formats.mjs",
+      "order": 308
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-pure-mode",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-pure-mode.mjs",
+      "order": 309
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-workshop-drawer",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-workshop-drawer.mjs",
+      "order": 310
+    },
+    {
+      "domain": "fx",
+      "id": "sticky-scoreboard",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sticky-scoreboard.mjs",
+      "order": 311
+    },
+    {
+      "domain": "fx",
+      "id": "tab-indicator",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-tab-indicator.mjs",
+      "order": 312
+    },
+    {
+      "domain": "fx",
+      "id": "highlighter-sweep",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-highlighter-sweep.mjs",
+      "order": 313
+    },
+    {
+      "domain": "fx",
+      "id": "marquee",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-marquee.mjs",
+      "order": 314
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-caster-subtitle",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-caster-subtitle.mjs",
+      "order": 315
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-cutin-title",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-cutin-title.mjs",
+      "order": 316
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-damage-popup",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-damage-popup.mjs",
+      "order": 317
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-share-quote",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-share-quote.mjs",
+      "order": 318
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-memory-note",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-memory-note.mjs",
+      "order": 319
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-shortcut-hud",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-shortcut-hud.mjs",
+      "order": 320
+    },
+    {
+      "domain": "fx",
+      "id": "team-font-scale-system",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-team-font-scale-system.mjs",
+      "order": 321
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-chapter-rail",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-chapter-rail.mjs",
+      "order": 322
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-crowd-barrage",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-crowd-barrage.mjs",
+      "order": 323
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-pointer-trail",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-pointer-trail.mjs",
+      "order": 324
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-swipe-slash",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-swipe-slash.mjs",
+      "order": 325
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-galaxy-orbit-inertia",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-galaxy-orbit-inertia.mjs",
+      "order": 326
+    },
+    {
+      "domain": "fx",
+      "id": "team-winrate-line",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-team-winrate-line.mjs",
+      "order": 327
+    },
+    {
+      "domain": "fx",
+      "id": "watch-stack",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-watch-stack.mjs",
+      "order": 328
+    },
+    {
+      "domain": "fx",
+      "id": "anime-scroll-observer",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-anime-scroll-observer.mjs",
+      "order": 329
+    },
+    {
+      "domain": "fx",
+      "id": "awesome-intent-browse",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-awesome-intent-browse.mjs",
+      "order": 330
+    },
+    {
+      "domain": "fx",
+      "id": "back-to-top",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-back-to-top.mjs",
+      "order": 331
+    },
+    {
+      "domain": "fx",
+      "id": "cinema-crossfade",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-cinema-crossfade.mjs",
+      "order": 332
+    },
+    {
+      "domain": "fx",
+      "id": "fx-transition-family",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-fx-transition-family.mjs",
+      "order": 333
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-crossfade-celebration",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-crossfade-celebration.mjs",
+      "order": 334
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-diagonal-wipe",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-diagonal-wipe.mjs",
+      "order": 335
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-iris-heartbeat",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-iris-heartbeat.mjs",
+      "order": 336
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-season-flip",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-season-flip.mjs",
+      "order": 337
+    },
+    {
+      "domain": "fx",
+      "id": "one-beat-endframe",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-one-beat-endframe.mjs",
+      "order": 338
+    },
+    {
+      "domain": "fx",
+      "id": "page-fade-rise",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-page-fade-rise.mjs",
+      "order": 339
+    },
+    {
+      "domain": "fx",
+      "id": "roller-wipe",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-roller-wipe.mjs",
+      "order": 340
+    },
+    {
+      "domain": "fx",
+      "id": "same-frame-loop",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-same-frame-loop.mjs",
+      "order": 341
+    },
+    {
+      "domain": "fx",
+      "id": "cute-pop-overshoot",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-cute-pop-overshoot.mjs",
+      "order": 342
+    },
+    {
+      "domain": "fx",
+      "id": "event-growth-mask",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-event-growth-mask.mjs",
+      "order": 343
+    },
+    {
+      "domain": "fx",
+      "id": "layer-anim-state",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-layer-anim-state.mjs",
+      "order": 344
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-chapter-letterbox",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-chapter-letterbox.mjs",
+      "order": 345
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-egg-unlock",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-egg-unlock.mjs",
+      "order": 346
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-grade-reveal",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-grade-reveal.mjs",
+      "order": 347
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-showcase-hop",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-showcase-hop.mjs",
+      "order": 348
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-galaxy-focus-push",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-galaxy-focus-push.mjs",
+      "order": 349
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-seal-entrance",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-seal-entrance.mjs",
+      "order": 350
+    },
+    {
+      "domain": "fx",
+      "id": "coverflow-inertia",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-coverflow-inertia.mjs",
+      "order": 351
+    },
+    {
+      "domain": "fx",
+      "id": "magnetic-snap",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-magnetic-snap.mjs",
+      "order": 352
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-boss-smite",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-boss-smite.mjs",
+      "order": 353
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-counter-parry",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-counter-parry.mjs",
+      "order": 354
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-haptic-patterns",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-haptic-patterns.mjs",
+      "order": 355
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-heartbeat-bpm",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-heartbeat-bpm.mjs",
+      "order": 356
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-stabilize-compass",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-stabilize-compass.mjs",
+      "order": 357
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-gyro-parallax",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-gyro-parallax.mjs",
+      "order": 358
+    },
+    {
+      "domain": "fx",
+      "id": "spring-overshoot",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-spring-overshoot.mjs",
+      "order": 359
+    },
+    {
+      "domain": "fx",
+      "id": "compare-opacity",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-compare-opacity.mjs",
+      "order": 360
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-chibi-cast",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-chibi-cast.mjs",
+      "order": 361
+    },
+    {
+      "domain": "fx",
+      "id": "narrative-polaroid-highlight",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-narrative-polaroid-highlight.mjs",
+      "order": 362
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-media-sphere",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-media-sphere.mjs",
+      "order": 363
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-photo-25d",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-photo-25d.mjs",
+      "order": 364
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-poster-export",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-poster-export.mjs",
+      "order": 365
+    },
+    {
+      "domain": "fx",
+      "id": "sphere-smart-crop",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-sphere-smart-crop.mjs",
+      "order": 366
+    },
+    {
+      "domain": "fx",
+      "id": "anime-svg-morph",
+      "source": "effects-c",
+      "sourceFile": "effects-calibration-c.mjs",
+      "file": "items/fx-anime-svg-morph.mjs",
+      "order": 367
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+// VERI render item web:carousel（來源 skeletons.mjs，entry 原文逐字，勿手改 marker 間）
+import { esc, money, list, placeholderFace, stepperHtml, youtubeIdOf, vcardOf } from '../helpers-main.mjs';
+export const id = 'carousel';
+export const entry =
+/*ENTRY-BEGIN*/{
+    label: '輪播', variants: ['standard', 'compact'], slots: ['title', 'note', 'autoplay', 'slides'],
+    defaults: {"autoplay":"no","note":"輪播可暫停、鍵盤左右切換；減少動態偏好時不自動播放。圖片為示範圖案，出貨前換真實商品照。","slides":[{"body":"本週主打：18 安士厚帆布，內袋分三格，筆電水壺各就各位。","image":"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><rect width='800' height='600' fill='%23EFE7D8'/><path d='M300 210 h200 l28 300 h-256 z' fill='%233E7C86'/><path d='M345 210 v-45 a55 55 0 0 1 110 0 v45' fill='none' stroke='%23435060' stroke-width='18'/><rect x='345' y='330' width='110' height='90' fill='%23EFE7D8'/><circle cx='640' cy='120' r='42' fill='%23FFB511'/></svg>","imageAlt":"湖青帆布袋示意圖：湖青色袋身與內袋位置","linkPage":"","linkText":"看帆布袋細節","title":"湖青帆布袋 NT$680"},{"body":"192 頁方格內頁，攤平裝訂寫到最後一頁不卡手，附書籤帶。","image":"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><rect width='800' height='600' fill='%23EFE7D8'/><rect x='270' y='110' width='260' height='400' rx='14' fill='%23B5502F'/><rect x='270' y='110' width='34' height='400' fill='%23435060'/><path d='M340 200 h150 M340 260 h150 M340 320 h105' stroke='%23EFE7D8' stroke-width='12'/></svg>","imageAlt":"磚紅筆記本示意圖：磚紅封面與方格內頁","linkPage":"","linkText":"看筆記本細節","title":"磚紅筆記本 NT$320"},{"body":"防潑水、帽子可拆，春秋通勤一件搞定，三個口袋都夠深。","image":"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><rect width='800' height='600' fill='%23EFE7D8'/><path d='M330 120 h140 l90 90 55 200 -85 25 -25 -120 v195 h-210 v-195 l-25 120 -85 -25 55 -200 z' fill='%232F5D50'/><path d='M400 120 v490' stroke='%23EFE7D8' stroke-width='10'/><circle cx='400' cy='250' r='10' fill='%23FFB511'/></svg>","imageAlt":"森林綠外套示意圖：連帽與雙向拉鍊","linkPage":"","linkText":"看外套細節","title":"森林綠外套 NT$2,480"},{"body":"350ml 剛好一杯手沖，把手接縫逐個檢查，沒過關的不上架。","image":"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'><rect width='800' height='600' fill='%23EFE7D8'/><path d='M270 190 h260 l-28 300 h-204 z' fill='%239AA3A8'/><path d='M530 250 h55 a70 70 0 0 1 0 140 h-62' fill='none' stroke='%23435060' stroke-width='22'/><path d='M330 130 q25 -35 0 -70 M420 130 q25 -35 0 -70' fill='none' stroke='%23435060' stroke-width='12'/></svg>","imageAlt":"石灰馬克杯示意圖：灰色杯身與把手","linkPage":"","linkText":"看馬克杯細節","title":"石灰馬克杯 NT$450"}],"title":"本週精選，先看這一件"},
+    render: (s, x) => `<section class="sec carousel" id="${s.id}" data-wfs-carousel data-autoplay="${esc(x.autoplay || 'no')}" aria-roledescription="carousel" aria-label="${esc(x.title)}">`
+      + `<h2>${esc(x.title)}</h2>` + (x.note ? `<p class="note">${esc(x.note)}</p>` : '')
+      + `<div class="carousel-viewport">${list(x.slides, (sl, i) => `<article class="carousel-slide${i === 0 ? ' is-active' : ''}" aria-roledescription="slide" aria-label="${i + 1} / ${x.slides?.length ?? 0}" ${i === 0 ? '' : 'hidden'}>`
+          + (sl.image ? `<figure class="carousel-fig"><img src="${esc(sl.image)}" alt="${esc(sl.imageAlt)}"></figure>` : '')
+          + `<h3>${esc(sl.title)}</h3><p>${esc(sl.body)}</p>`
+          + (sl.linkPage ? `<p><a class="cta cta-inline" href="${esc(sl.linkPage)}.html">${esc(sl.linkText || '前往')}</a></p>` : '')
+          + `</article>`)}</div>`
+      + `<p class="carousel-actions"><button type="button" class="carousel-prev" aria-label="上一張">←</button>`
+      + `<span class="carousel-count" role="status" aria-live="polite">1 / ${x.slides?.length ?? 0}</span>`
+      + `<button type="button" class="carousel-next" aria-label="下一張">→</button>`
+      + `<button type="button" class="carousel-pause" aria-pressed="false">暫停</button></p></section>`
+  }/*ENTRY-END*/;

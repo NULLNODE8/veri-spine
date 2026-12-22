@@ -1,0 +1,6 @@
+// VERI render item fx:focus-return-dialog（來源 skeletons.mjs，entry 原文逐字，勿手改 marker 間）
+import { esc, money, list, placeholderFace, stepperHtml, youtubeIdOf, vcardOf } from '../helpers-main.mjs';
+export const id = 'focus-return-dialog';
+export const entry =
+/*ENTRY-BEGIN*/{ kind:'ui', label:'彈窗焦點歸還', strength:1, defDuration:180, targets:['modal-dialog','quick-view'], source:'fxliba:focus-return-dialog 精選待晉升＋Calibration代工任務包029回交＋QA小修通過', wire:'focus-return',
+  css:'.fx-focus-return-dialog{--fx-dialog-ms:var(--d)} .fx-focus-return-dialog .wfs-dialog[open]{animation:fx-dialog-in var(--d) cubic-bezier(.2,0,0,1) 1} .fx-focus-return-dialog .wfs-dialog.fx-dialog-closing{opacity:0;transform:scale(.98);transition:opacity calc(var(--d)*.889) cubic-bezier(.2,0,0,1),transform calc(var(--d)*.889) cubic-bezier(.2,0,0,1)} @keyframes fx-dialog-in{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}} .fx-focus-return-dialog button{transition:transform 140ms cubic-bezier(.2,0,0,1)} .fx-focus-return-dialog button:active{transform:scale(.97)} @media(prefers-reduced-motion:reduce){.fx-focus-return-dialog .wfs-dialog[open]{animation:none} .fx-focus-return-dialog .wfs-dialog.fx-dialog-closing{transition:none}}' }/*ENTRY-END*/;

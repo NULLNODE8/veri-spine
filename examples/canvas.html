@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VERI by NULLNODE8 白模型脊椎 — 可跑畫布</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,"Noto Sans TC",sans-serif;background:#f4f1e8;color:#1d241c}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:20px;margin:0 0 4px}.sub{font-size:13px;color:#5a665a;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:#fffdf6;border:1px solid #ddd6c4;border-radius:12px;padding:16px}
+.card h2{font-size:16px;margin:0 0 8px}.num{font-size:20px;font-weight:700;color:#2e5c3f}
+small{font-size:13px;color:#5a665a}
+input[type=range]{width:100%}button{background:#2e5c3f;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer}
+input[type=text]{width:100%;padding:8px;border:1px solid #ccc4ae;border-radius:8px;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;margin-top:10px}
+.tile{background:#e7e2d2;border-radius:6px;height:40px;display:grid;place-items:center;font-size:13px}
+.tile.warn{background:#f2d492}.tile.over{background:#e5a09a}
+.msg{font-size:13px;margin-top:8px;min-height:20px}.ok{color:#2e5c3f}.warn-t{color:#8a6414}.bad{color:#a13b34}
+code{font-size:13px;background:#eee9da;padding:2px 6px;border-radius:4px}
+.stage{height:120px;display:grid;place-items:center;background:#eef0e6;border-radius:8px;overflow:hidden}
+.ball{width:44px;height:44px;border-radius:50%;background:#2e5c3f}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(var(--peak,1.2))}100%{transform:scale(1)}}
+.play{animation:pop var(--dur,480ms) cubic-bezier(.2,.9,.3,1) 1}
+pre{font-size:13px;background:#1d241c;color:#d8e6d0;padding:12px;border-radius:8px;overflow:auto}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1>VERI by NULLNODE8 — 白模型脊椎</h1>
+<p class="sub">662 筆實作 · 74 母節點 · 容量三段防 overflow · nodeRef 正規寫法 — 下面三個互動親手試</p>
+<div class="grid">
+<section class="card"><h2>662 攤開</h2>
+<p><span class="num">183</span> <small>網站骨架</small>　<span class="num">185</span> <small>特效</small></p>
+<p><span class="num">195</span> <small>節點</small>　<span class="num">19</span> <small>場景</small>　<span class="num">80</span> <small>預備→實作</small></p>
+<p><small>非 E4 證據 554/582＝95.2% · 公式 645 · 配方基底 61 · 特效母體 31</small></p></section>
+<section class="card"><h2>① 容量三段 — web:shop-grid</h2>
+<small>sweet 3 · soft 12 · hard 24，拉滑桿塞商品</small>
+<input type="range" id="n" min="1" max="30" value="6">
+<div class="msg" id="capMsg"></div><div class="tiles" id="tiles"></div></section>
+<section class="card"><h2>② nodeRef 檢查</h2>
+<small>引用只有一種寫法，裸 id 擋下。試試改輸入：</small>
+<input type="text" id="ref" value="node:recipe-boss-smite">
+<div class="msg" id="refMsg"></div>
+<p><small>合法：<code>node:card</code> <code>fx:fx-spring</code> <code>web:shop-grid</code><br>擋下：<code>card</code> <code>recipe-boss-smite</code></small></p></section>
+<section class="card"><h2>③ 最簡單 FX 拉強度</h2>
+<small>強度 <span id="iv">3</span> / 5 — 節奏套公式，不寫死 ms</small>
+<input type="range" id="inten" min="1" max="5" value="3">
+<div class="stage"><div class="ball" id="ball"></div></div>
+<p><button id="playBtn">播一次</button></p></section>
+<section class="card"><h2>快速開始 CLI</h2>
+<pre>node veri.mjs stats --json
+node veri.mjs list mother --json
+node veri.mjs get web:shop-grid --json
+node veri.mjs validate --json
+node test.mjs</pre>
+<small>零依賴，只要 Node.js。exit 0 成功 / 1 不過 / 2 用法錯誤。</small></section>
+<section class="card"><h2>誠實的限制</h2>
+<small>逐件 render 精修中 · 約 160 塊容量上限 E4 排真站量測 · 品味由人判 · 真機未驗 · 授權待定</small></section>
+</div></div>
+<script>
+const n=document.getElementById('n'),tiles=document.getElementById('tiles'),capMsg=document.getElementById('capMsg');
+function cap(){const v=+n.value;tiles.innerHTML='';
+ for(let i=0;i<v;i++){const d=document.createElement('div');d.className='tile'+(v>24?' over':v>12?' warn':'');d.textContent=i+1;tiles.appendChild(d)}
+ capMsg.innerHTML=v<=3?'<span class="ok">'+v+' 件 — sweet 區，最好</span>':v<=12?'<span class="ok">'+v+' 件 — soft 內，還可以</span>':v<=24?'<span class="warn-t">'+v+' 件 — 超過 soft 12，門禁警告</span>':'<span class="bad">'+v+' 件 — 超過 hard 24，硬擋！改用 web:ledger-list / web:data-table</span>'}
+n.oninput=cap;cap();
+const ref=document.getElementById('ref'),refMsg=document.getElementById('refMsg');
+const okRe=/^(node|fx|web|scene):[a-z0-9][a-z0-9-]*$/;
+function chk(){const v=ref.value.trim();
+ refMsg.innerHTML=okRe.test(v)?'<span class="ok">✓ '+v+' 解析通過（1547/1547 全解析）</span>':'<span class="bad">✕ 擋下：裸 id 或格式錯，引用一律 nodeRef uid</span>'}
+ref.oninput=chk;chk();
+const inten=document.getElementById('inten'),ball=document.getElementById('ball'),iv=document.getElementById('iv');
+document.getElementById('playBtn').onclick=()=>{const v=+inten.value;iv.textContent=v;
+ ball.style.setProperty('--peak',1+v*0.14);ball.style.setProperty('--dur',(300+v*90)+'ms');
+ ball.classList.remove('play');void ball.offsetWidth;ball.classList.add('play')};
+inten.oninput=()=>iv.textContent=inten.value;
+</script></body></html>

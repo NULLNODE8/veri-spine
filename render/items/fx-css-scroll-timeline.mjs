@@ -1,0 +1,7 @@
+// VERI render item fx:css-scroll-timeline（來源 skeletons.mjs，entry 原文逐字，勿手改 marker 間）
+import { esc, money, list, placeholderFace, stepperHtml, youtubeIdOf, vcardOf } from '../helpers-main.mjs';
+export const id = 'css-scroll-timeline';
+export const entry =
+/*ENTRY-BEGIN*/{ kind:'ui', label:'捲動進度時間軸', strength:1, defDuration:200, source:'fxliba:css-scroll-timeline 精選待晉升＋Calibration代工任務包014回交＋QA小修通過', wire:'scroll-timeline', targets:['back-to-top'],
+    params:[{key:'bar',label:'進度條高',min:2,max:8,step:1,def:4,unit:'px'}],
+    css:'.fx-css-scroll-timeline .reading-progress{height:calc(var(--p-bar,4)*1px)} .fx-css-scroll-timeline .fx-scroll-bar{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)} @supports (animation-timeline:scroll()){.fx-css-scroll-timeline .fx-scroll-bar{animation:fx-scroll-progress linear both;animation-timeline:scroll(root block);animation-range:0% 100%}} @keyframes fx-scroll-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}} @media (prefers-reduced-motion:reduce){@supports (animation-timeline:scroll()){.fx-css-scroll-timeline .fx-scroll-bar{animation:fx-scroll-progress linear both!important;animation-timeline:scroll(root block)!important;animation-range:0% 100%}}} .fx-css-scroll-timeline .backtop-btn{transition:transform var(--d) cubic-bezier(.2,0,0,1),background-color var(--d) cubic-bezier(.2,0,0,1)} .fx-css-scroll-timeline .backtop-btn:active{transform:scale(.97);transition-duration:140ms}' }/*ENTRY-END*/;

@@ -1,0 +1,20 @@
+{
+  "name": "veri-spine",
+  "version": "2.3.0",
+  "description": "VERI Spine — the white-model spine: pre-written UI building blocks with locked capacity, complete states, and typed data fields.",
+  "author": "NULLNODE8",
+  "type": "module",
+  "main": "index.mjs",
+  "bin": {
+    "veri-spine": "veri.mjs",
+    "veri": "veri.mjs"
+  },
+  "scripts": {
+    "test": "node test.mjs",
+    "stats": "node veri.mjs stats --json"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

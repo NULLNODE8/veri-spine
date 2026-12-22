@@ -1,0 +1,7 @@
+// VERI render item fx:kinetic-weight（來源 skeletons.mjs，entry 原文逐字，勿手改 marker 間）
+import { esc, money, list, placeholderFace, stepperHtml, youtubeIdOf, vcardOf } from '../helpers-main.mjs';
+export const id = 'kinetic-weight';
+export const entry =
+/*ENTRY-BEGIN*/{ kind:'narrative', label:'字重呼吸收攏', strength:2, defDuration:720, source:'fxliba:kinetic-weight 精選待晉升＋Calibration代工任務包005回交＋QA小修通過（只掛wght軸字體）', wire:'css/io', targets:['hero-giant-type','editorial-split'],
+  params:[{key:'from',label:'起始字重',min:100,max:600,step:10,def:350,unit:''},{key:'to',label:'終點字重',min:600,max:900,step:10,def:850,unit:''}],
+  css:'.fx-kinetic-weight h1,.fx-kinetic-weight h2{font-weight:var(--p-from,350);font-variation-settings:"wght" var(--p-from,350);letter-spacing:-.01em;opacity:.78} .fx-kinetic-weight.in h1,.fx-kinetic-weight.in h2{font-weight:var(--p-to,850);font-variation-settings:"wght" var(--p-to,850);letter-spacing:-.035em;opacity:1;transition:font-variation-settings var(--d) cubic-bezier(.16,1,.3,1),font-weight var(--d) cubic-bezier(.16,1,.3,1),letter-spacing var(--d) cubic-bezier(.16,1,.3,1),opacity var(--d) cubic-bezier(.16,1,.3,1)} .fx-kinetic-weight .cta:active{transition-duration:140ms} @media(prefers-reduced-motion:reduce){.fx-kinetic-weight h1,.fx-kinetic-weight h2{font-weight:var(--p-to,850);font-variation-settings:"wght" var(--p-to,850);letter-spacing:-.035em;opacity:1}}' }/*ENTRY-END*/;
