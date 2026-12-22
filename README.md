@@ -28,7 +28,7 @@
 
 
 <p align="center">
-  <img src="examples/intro-en.gif" width="720" alt="VERI Spine intro: spine assembly, overflow, 662 blocks, capacity limits, nodeRef, token reskin">
+  <img src="examples/intro-en.webp" width="720" alt="VERI Spine intro: spine assembly, overflow, 662 blocks, capacity limits, nodeRef, token reskin">
 </p>
 
 ---

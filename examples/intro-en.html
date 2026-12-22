@@ -3,13 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VERI Spine — Intro</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#ece7d8;color:#17251c;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px}
-.wrap{max-width:1100px;margin:0 auto;padding:20px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.bar b{font-size:20px;margin-right:auto}
-button{font:inherit;font-size:13px;padding:9px 14px;border:1px solid #1E4D35;border-radius:999px;background:#fffdf4;color:#1E4D35;cursor:pointer;min-height:40px}
-button.on,button:hover{background:#1E4D35;color:#fff}
-.stage{position:relative;aspect-ratio:16/9;background:#f7f3e6;border:2px solid #1E4D35;border-radius:20px;overflow:hidden}
+*{box-sizing:border-box}body{margin:0;background:#f7f3e6;color:#17251c;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px}
+.wrap{margin:0;padding:0}
+.stage{position:relative;height:100dvh;background:#f7f3e6;overflow:hidden;cursor:pointer}
 .scene{position:absolute;inset:0;padding:4.5% 6%;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
 .scene.active{opacity:1;transform:none;pointer-events:auto}
 .kicker{font-size:13px;letter-spacing:.18em;color:#4d7a5c;font-weight:700}
@@ -18,10 +14,6 @@ h2{font-size:clamp(24px,3.9vw,42px);line-height:1.12;margin:8px 0 12px}
 p{font-size:16px;line-height:1.65;margin:6px 0;max-width:38em}
 .big{font-size:clamp(30px,5vw,54px);font-weight:800;color:#1E4D35}
 .mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
-.progress{height:8px;background:#d8d2bd;border-radius:99px;margin:12px 0;overflow:hidden}
-.progress i{display:block;height:100%;width:0;background:#1E4D35;transition:width .3s linear}
-.dots{display:flex;flex-wrap:wrap;gap:8px}
-.note{font-size:13px;color:#5a6a5e;margin-top:10px;line-height:1.6}
 .hero{display:flex;gap:28px;align-items:center}
 .hero svg{width:clamp(110px,20vw,210px);height:auto;flex:none}
 .hero svg path{opacity:0;transform:translateY(-14px);transition:all .5s ease}
@@ -43,11 +35,8 @@ p{font-size:16px;line-height:1.65;margin:6px 0;max-width:38em}
 .skin{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 .skin .a{background:#f7f3e6}.skin .b{background:#17251c;color:#e8f2e4;border-color:#17251c}.skin .b span{color:#a9c4ae}
 .skin .c{background:#e8eef7;border-color:#33527a}.skin .c span{color:#5a6f8c}
-@media(max-width:640px){.stage{aspect-ratio:4/5}.hero{flex-direction:column;align-items:flex-start;gap:10px}.grid,.skin,.refs{grid-template-columns:1fr}.card{min-height:0}.scene{padding:22px;justify-content:flex-start;overflow:auto}}
+@media(max-width:640px){.hero{flex-direction:column;align-items:flex-start;gap:10px}.grid,.skin,.refs{grid-template-columns:1fr}.card{min-height:0}.scene{padding:22px;justify-content:flex-start;overflow:auto}}
 </style></head><body><div class="wrap">
-<div class="bar"><b>VERI Spine Intro</b>
-<button id="play">Pause</button><button id="replay">Replay</button>
-<button id="prev">Prev</button><button id="next">Next</button></div>
 <div class="stage">
 <section class="scene"><div class="hero">
 <svg viewBox="0 0 24 24" role="img" aria-label="VERI Spine spine icon"><g fill="#1E4D35">
@@ -91,41 +80,32 @@ p{font-size:16px;line-height:1.65;margin:6px 0;max-width:38em}
 <p class="mono">git clone https://github.com/NULLNODE8/veri-spine.git<br>node veri.mjs stats</p>
 <p><strong>White model first, style second.</strong></p></section>
 </div>
-<div class="progress"><i id="prog"></i></div>
-<div class="dots" id="dots"></div>
-<p class="note">Autoplays for about 21 seconds, then stops on the ending (no infinite loop). Pause, replay, or tap a scene to jump. Numbers verified against the README: 662 blocks, 74/74 mothers, shop-grid 3/12/24, nodeRef 1,547/1,547.</p>
 </div>
 <script>
 const scenes=[...document.querySelectorAll('.scene')];
 const durs=[2600,2600,3000,3400,3000,2800,4000];
-const labels=['Opening','Problem','662 blocks','Capacity','nodeRef','Reskin','Ending'];
-let cur=0,playing=true,timer=null,started=0,remain=durs[0];
-const dots=document.getElementById('dots'),prog=document.getElementById('prog'),playBtn=document.getElementById('play');
-labels.forEach((l,i)=>{const b=document.createElement('button');b.textContent=(i+1)+' '+l;b.onclick=()=>{show(i);restart()};dots.appendChild(b)});
-const dotBtns=[...dots.children];
-function countUp(){const el=document.getElementById('count');let n=0;el.textContent='0';
+const q=new URLSearchParams(location.search);
+const still=q.get('still')==='1';
+let cur=0,playing=!still,timer=null;
+function countUp(){const el=document.getElementById('count');
+ if(still){el.textContent='662';return}
+ let n=0;el.textContent='0';
  const iv=setInterval(()=>{n+=22;if(n>=662){n=662;clearInterval(iv)}el.textContent=n},36)}
 function capDemo(){const cells=[...document.querySelectorAll('#meter div')],msg=document.getElementById('capmsg');
- const steps=[['hot','3 items: sweet, just right.'],['warn','12 items: soft limit — the gate warns.'],['hot','24 items: hard ceiling, still fits.'],['block','25 items: blocked — switch to web:ledger-list.']];
+ const zh=document.documentElement.lang.startsWith('zh');
+ const steps=[['hot',zh?'放 3 件：sweet，剛剛好。':'3 items: sweet, just right.'],['warn',zh?'放 12 件：soft 上限，門禁警告。':'12 items: soft limit, gate warns.'],['hot',zh?'放 24 件：hard 天花板，還裝得下。':'24 items: hard ceiling, still fits.'],['block',zh?'放 25 件：擋下，改用 web:ledger-list。':'25 items: blocked — use web:ledger-list.']];
+ if(still){cells.forEach(c=>c.className='');cells[3].className='block';msg.textContent=steps[3][1];return}
  let i=0;const step=()=>{if(cur!==3)return;cells.forEach(c=>c.className='');cells[i].className=steps[i][0];msg.textContent=steps[i][1];i=(i+1)%4};
  step();window._cap=setInterval(step,800)}
 function show(i){cur=Math.max(0,Math.min(scenes.length-1,i));
  scenes.forEach((s,j)=>s.classList.toggle('active',j===cur));
- dotBtns.forEach((b,j)=>b.classList.toggle('on',j===cur));
- prog.style.width=((cur+1)/scenes.length*100)+'%';
  clearInterval(window._cap);
  if(cur===2)countUp(); if(cur===3)capDemo();}
-function schedule(ms){clearTimeout(timer);started=Date.now();remain=ms;
- if(!playing)return;
- timer=setTimeout(()=>{if(cur<scenes.length-1){show(cur+1);schedule(durs[cur])}
-  else{playing=false;playBtn.textContent='Play'}},ms)}
-function restart(){playing=true;playBtn.textContent='Pause';schedule(durs[cur])}
-playBtn.onclick=()=>{if(playing){playing=false;clearTimeout(timer);remain-=Date.now()-started;playBtn.textContent='Play'}
- else{playing=true;playBtn.textContent='Pause';schedule(Math.max(remain,300))}};
-document.getElementById('replay').onclick=()=>{show(0);restart()};
-document.getElementById('prev').onclick=()=>{show(cur-1);restart()};
-document.getElementById('next').onclick=()=>{show(cur+1);restart()};
-const q=new URLSearchParams(location.search);
+function schedule(){clearTimeout(timer);if(!playing)return;
+ timer=setTimeout(()=>{if(cur<scenes.length-1){show(cur+1);schedule()}else playing=false},durs[cur])}
+document.querySelector('.stage').addEventListener('click',()=>{
+ if(cur===scenes.length-1&&!playing){show(0);playing=true;schedule()}
+ else{playing=!playing;if(playing)schedule();else clearTimeout(timer)}});
 show(Math.min(6,Math.max(0,parseInt(q.get('scene')||'0',10)||0)));
-if(q.get('still')==='1'){playing=false;playBtn.textContent='Play'}else schedule(durs[cur]);
+schedule();
 </script></body></html>
