@@ -1,111 +1,389 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VERI Spine — 介紹動畫</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f3e6;color:#17251c;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;font-size:16px}
-.wrap{margin:0;padding:0}
-.stage{position:relative;height:100dvh;background:#f7f3e6;overflow:hidden;cursor:pointer}
-.scene{position:absolute;inset:0;padding:4.5% 6%;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
-.scene.active{opacity:1;transform:none;pointer-events:auto}
-.kicker{font-size:13px;letter-spacing:.18em;color:#4d7a5c;font-weight:700}
-h1{font-size:clamp(34px,6.5vw,68px);line-height:1.02;margin:10px 0}
-h2{font-size:clamp(26px,4.4vw,46px);line-height:1.12;margin:8px 0 12px}
-p{font-size:16px;line-height:1.65;margin:6px 0;max-width:38em}
-.big{font-size:clamp(30px,5vw,54px);font-weight:800;color:#1E4D35}
-.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
-.hero{display:flex;gap:28px;align-items:center}
-.hero svg{width:clamp(110px,20vw,210px);height:auto;flex:none}
-.hero svg path{opacity:0;transform:translateY(-14px);transition:all .5s ease}
-.scene.active .hero svg path{opacity:1;transform:none}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.card{background:#fffdf4;border:1.5px solid #1E4D35;border-radius:14px;padding:14px;min-height:92px}
-.card b{font-size:20px;display:block}.card span{font-size:13px;color:#5a6a5e;line-height:1.5;display:block;margin-top:4px}
-.pile{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-width:720px}
-.chip{padding:10px 13px;border-radius:10px;background:#fffdf4;border:1.5px solid #9db8a4;font-size:13px}
-.chip.bad{background:#f6d9d4;border-color:#a75154;color:#7c2d30;font-weight:700}
-.meter{display:flex;gap:8px;margin:16px 0 8px;max-width:760px}
-.meter div{flex:1;text-align:center;padding:14px 6px;border-radius:12px;background:#e3ead9;font-size:13px;transition:all .35s}
-.meter div.hot{background:#1E4D35;color:#fff;transform:translateY(-4px)}
-.meter div.warn{background:#e8c96a}.meter div.block{background:#a75154;color:#fff}
-.meter b{display:block;font-size:20px}
-.refs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;max-width:820px}
-.ref{background:#17251c;color:#cfe6d4;border-radius:12px;padding:14px;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.7}
-.ref b{color:#fff}
-.skin{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.skin .a{background:#f7f3e6}.skin .b{background:#17251c;color:#e8f2e4;border-color:#17251c}.skin .b span{color:#a9c4ae}
-.skin .c{background:#e8eef7;border-color:#33527a}.skin .c span{color:#5a6f8c}
-@media(max-width:640px){.hero{flex-direction:column;align-items:flex-start;gap:10px}.grid,.skin,.refs{grid-template-columns:1fr}.card{min-height:0}.scene{padding:22px;justify-content:flex-start;overflow:auto}}
-</style></head><body><div class="wrap">
+  *{box-sizing:border-box}
+  :root{
+    --bg:#f7f3e6;
+    --ink:#17251c;
+    --green:#1E4D35;
+    --sage:#76A688;
+    --muted:#526558;
+    --card:#fffdf6;
+    --warn:#e7c664;
+    --danger:#b34448;
+  }
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased}
+  .stage{
+    position:relative;width:100vw;height:100vh;overflow:hidden;cursor:pointer;
+    background:
+      radial-gradient(rgba(30,77,53,.09) 1px,transparent 1px) 0 0/22px 22px,
+      var(--bg);
+    padding:16px;
+  }
+  .frame{
+    position:relative;width:100%;height:100%;
+    border:1.5px solid rgba(30,77,53,.18);
+    border-radius:18px;
+    background:rgba(255,253,246,.52);
+    overflow:hidden;
+  }
+  .topbar{
+    position:absolute;top:16px;left:24px;right:24px;z-index:5;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--muted);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .topbar .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:1px}
+  .progress-track{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(30,77,53,.1);z-index:6}
+  .progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--green),var(--sage));transition:width .12s linear}
+
+  .scene{
+    position:absolute;inset:0;padding:54px 52px 34px;
+    display:flex;flex-direction:column;justify-content:center;
+    opacity:0;transform:translateY(14px);
+    transition:opacity .42s ease,transform .42s cubic-bezier(.22,1,.36,1);
+    pointer-events:none;
+  }
+  .scene.active{opacity:1;transform:none;pointer-events:auto}
+
+  .kicker{font-size:12px;letter-spacing:.18em;color:#477356;font-weight:800}
+  h1{font-size:clamp(38px,6.4vw,64px);line-height:1.04;margin:8px 0 10px;letter-spacing:-.02em}
+  h2{font-size:clamp(26px,4.3vw,44px);line-height:1.15;margin:8px 0 12px;letter-spacing:-.015em}
+  p{font-size:16px;line-height:1.6;margin:4px 0;max-width:40em;color:#2c3d32}
+  .big{font-size:clamp(34px,5.4vw,56px);font-weight:800;color:var(--green);letter-spacing:-.02em;line-height:1.08}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+  /* Scene 0: Spine snap assembly */
+  .hero{display:flex;gap:30px;align-items:center}
+  .hero svg{width:clamp(116px,18vw,178px);height:auto;flex:none;overflow:visible}
+  .hero svg path{opacity:0;transform:translateY(-22px) scale(.92);transform-origin:center;transition:opacity .42s ease,transform .52s cubic-bezier(.22,1.35,.36,1)}
+  .scene.active .hero svg path{opacity:1;transform:none}
+  .scene.active .hero svg .v1{transition-delay:.04s}
+  .scene.active .hero svg .v2{transition-delay:.13s}
+  .scene.active .hero svg .v3{transition-delay:.22s}
+  .scene.active .hero svg .v4{transition-delay:.31s}
+  .scene.active .hero svg .v5{transition-delay:.40s}
+  .scene.active .hero svg .v6{transition-delay:.49s}
+
+  /* Scene 1: Staggered overflow chips */
+  .pile{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px;max-width:740px}
+  .chip{
+    padding:9px 14px;border-radius:10px;background:var(--card);
+    border:1.5px solid #9ab5a1;font-size:14px;font-weight:600;
+    opacity:0;transform:translateY(10px) scale(.96);
+    transition:opacity .3s ease,transform .35s cubic-bezier(.22,1.2,.36,1);
+  }
+  .scene.active .chip.in{opacity:1;transform:none}
+  .chip.bad{background:#fae1df;border-color:var(--danger);color:#842226;font-weight:700}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+  .chip.shake{animation:shake .42s ease}
+
+  /* Scene 2: 662 blocks grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .card{
+    background:var(--card);border:1.5px solid rgba(30,77,53,.35);
+    border-radius:14px;padding:16px;
+    opacity:0;transform:translateY(14px);
+    transition:opacity .38s ease,transform .42s cubic-bezier(.22,1,.36,1);
+  }
+  .scene.active .card{opacity:1;transform:none}
+  .scene.active .card:nth-child(1){transition-delay:.12s}
+  .scene.active .card:nth-child(2){transition-delay:.24s}
+  .scene.active .card:nth-child(3){transition-delay:.36s}
+  .card b{font-size:24px;color:var(--green);display:block;letter-spacing:-.02em}
+  .card span{font-size:13px;color:var(--muted);line-height:1.5;display:block;margin-top:5px}
+
+  /* Scene 3: Capacity meter */
+  .meter{display:flex;gap:10px;margin:16px 0 12px;max-width:780px}
+  .meter div{
+    flex:1;text-align:center;padding:15px 8px;border-radius:12px;
+    background:#e5ecdc;border:1.5px solid transparent;font-size:13px;
+    transition:all .28s cubic-bezier(.22,1.2,.36,1);
+  }
+  .meter b{display:block;font-size:22px;margin-bottom:2px}
+  .meter div.hot{background:var(--green);color:#fff;transform:translateY(-5px);box-shadow:0 8px 18px rgba(30,77,53,.22)}
+  .meter div.warn{background:var(--warn);color:#2b2307;transform:translateY(-5px);box-shadow:0 8px 18px rgba(186,147,36,.24)}
+  .meter div.block{background:var(--danger);color:#fff;transform:translateY(-5px);box-shadow:0 8px 20px rgba(179,68,72,.3);animation:shake .4s ease}
+  .gate-pill{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;
+    background:#17251c;color:#d6eadb;font-size:13px;width:fit-content;margin-top:2px;
+  }
+  .gate-pill.is-block{background:#7d1f23;color:#ffecec}
+
+  /* Scene 4: nodeRef */
+  .refs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;max-width:800px}
+  .ref{
+    background:#17251c;color:#cde4d3;border-radius:14px;padding:16px 18px;
+    font-size:13.5px;line-height:1.75;border:1px solid rgba(118,166,136,.25);
+  }
+  .ref b{color:#7fd49e}
+  .ref .ok{color:#8be2aa;font-weight:700}
+  .ref .no{color:#ff9498;font-weight:700}
+
+  /* Scene 5: Live Token Swap */
+  .swap-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:14px;align-items:stretch}
+  .live-ui{
+    border-radius:16px;padding:18px 20px;border:2px solid var(--green);
+    background:#fffdf6;color:#17251c;
+    transition:background .4s ease,color .4s ease,border-color .4s ease;
+  }
+  .live-ui .ui-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .live-ui .ui-title{font-weight:800;font-size:16px}
+  .live-ui .ui-tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(30,77,53,.12);color:var(--green);transition:all .4s ease}
+  .live-ui .ui-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .live-ui .slot{height:52px;border-radius:10px;border:1.5px solid rgba(30,77,53,.28);padding:8px;font-size:11px;font-weight:700;display:flex;align-items:flex-end;transition:all .4s ease}
+  .live-ui .ui-foot{margin-top:12px;font-size:11.5px;opacity:.75}
+
+  .live-ui.t-dark{background:#152019;color:#eef6ee;border-color:#76A688}
+  .live-ui.t-dark .ui-tag{background:rgba(118,166,136,.22);color:#9cd1ae}
+  .live-ui.t-dark .slot{border-color:rgba(118,166,136,.35);background:rgba(255,255,255,.04)}
+
+  .live-ui.t-blue{background:#eef4fb;color:#172b45;border-color:#2d5a8e}
+  .live-ui.t-blue .ui-tag{background:rgba(45,90,142,.14);color:#2d5a8e}
+  .live-ui.t-blue .slot{border-color:rgba(45,90,142,.3);background:#fff}
+
+  .token-list{display:flex;flex-direction:column;gap:9px;justify-content:center}
+  .tok{
+    padding:10px 14px;border-radius:11px;border:1.5px solid rgba(30,77,53,.2);
+    background:rgba(255,253,246,.7);font-size:13px;font-weight:700;
+    display:flex;justify-content:space-between;align-items:center;
+    transition:all .3s ease;
+  }
+  .tok.on{border-color:var(--green);background:var(--green);color:#fff;transform:translateX(4px)}
+  .tok small{font-weight:500;opacity:.78;font-size:11.5px}
+
+  /* Scene 6: CTA */
+  .cmd{
+    display:inline-block;margin-top:14px;padding:12px 18px;border-radius:12px;
+    background:#17251c;color:#d6eadb;font-size:13.5px;line-height:1.65;
+  }
+  .cmd b{color:#7fd49e}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .pill{padding:5px 12px;border-radius:999px;background:rgba(30,77,53,.11);color:var(--green);font-size:12.5px;font-weight:700}
+</style>
+</head>
+<body>
 <div class="stage">
-<section class="scene"><div class="hero">
-<svg viewBox="0 0 24 24" role="img" aria-label="VERI Spine 脊椎圖示"><g fill="#1E4D35">
-<path d="M8 2Q8 1.4 8.7 1.4Q12 1.85 15.3 1.4Q16 1.4 16 2V2.3H17.95A0.85 0.85 0 0 1 17.95 4H16V4.3Q16 4.9 15.2 5.05Q12 5.35 8.8 5.05Q8 4.9 8 4.3V4H6.05A0.85 0.85 0 0 1 6.05 2.3H8Z"/>
-<path d="M7.6 9.4Q7.6 8.8 8.3 8.8Q12 9.25 15.7 8.8Q16.4 8.8 16.4 9.4V9.7H18.9A0.9 0.9 0 0 1 18.9 11.5H16.4V11.8Q16.4 12.4 15.6 12.55Q12 12.85 8.4 12.55Q7.6 12.4 7.6 11.8V11.5H5.1A0.9 0.9 0 0 1 5.1 9.7H7.6Z"/>
-<path d="M7.3 16.9Q7.3 16.3 8 16.3Q12 16.75 16 16.3Q16.7 16.3 16.7 16.9V17.1H19.65A0.95 0.95 0 0 1 19.65 19H16.7V19.2Q16.7 19.8 15.9 19.95Q12 20.3 8.1 19.95Q7.3 19.8 7.3 19.2V19H4.35A0.95 0.95 0 0 1 4.35 17.1H7.3Z"/>
-<path d="M9.5 21Q12 21.35 14.5 21Q14.6 21.4 12.65 22.45Q12 23.15 11.35 22.45Q9.4 21.4 9.5 21Z"/></g>
-<g fill="#76A688"><path d="M8.62 6.18Q12 6.58 15.38 6.18A0.72 0.72 0 0 1 15.38 7.62Q12 8.02 8.62 7.62A0.72 0.72 0 0 1 8.62 6.18Z"/>
-<path d="M8.32 13.68Q12 14.08 15.68 13.68A0.72 0.72 0 0 1 15.68 15.12Q12 15.52 8.32 15.12A0.72 0.72 0 0 1 8.32 13.68Z"/></g></svg>
-<div><div class="kicker">NULLNODE8 · WHITE-MODEL SPINE</div><h1>VERI Spine</h1>
-<p><strong>給 AI 做介面的白模型脊椎。</strong><br>預先寫好的 UI 積木，容量鎖死——拼裝，不用猜。</p></div></div></section>
-<section class="scene"><div class="kicker">01 · 問題</div><h2>為 6 件寫的元件，<br>被餵了 60 件。</h2>
-<p>狀態現場發明、間距每頁重猜、溢出上線才發現。AI 生成的介面更糟：看起來合理，底下沒有合約。</p>
-<div class="pile"><span class="chip">卡片 ×6</span><span class="chip">卡片 ×12</span><span class="chip">卡片 ×24</span><span class="chip bad">卡片 ×60 溢出</span><span class="chip bad">空狀態？</span><span class="chip bad">錯誤狀態？</span></div></section>
-<section class="scene"><div class="kicker">02 · 白模型積木庫</div>
-<div class="big"><span id="count">0</span> 件積木</div>
-<p>先寫好、量測過、門禁執法。每件宣告槽位、狀態、數據欄位——和能裝多少。</p>
-<div class="grid">
-<div class="card"><b>183</b><span>Web 骨架<br>卡片、格線、抽屜、表格</span></div>
-<div class="card"><b>185</b><span>特效積木<br>進場、按壓、揭曉、儀式</span></div>
-<div class="card"><b>74 / 74</b><span>母節點空缺歸零<br>36 骨架＋38 特效</span></div></div></section>
-<section class="scene"><div class="kicker">03 · 容量三段 · web:shop-grid</div><h2>裝不下，就擋下。<br>還指名改用哪支。</h2>
-<div class="meter" id="meter">
-<div><b>3</b>sweet 最好看</div><div><b>12</b>soft 還可以</div>
-<div><b>24</b>hard 天花板</div><div><b>25</b>擋下 → ledger-list</div></div>
-<p class="mono" id="capmsg">放 3 件：sweet，剛剛好。</p>
-<p>過 soft 警告，過 hard 擋下，<span class="mono">escalateTo</span> 指名更大的積木。防 overflow，不靠感覺。</p></section>
-<section class="scene"><div class="kicker">04 · 一種引用寫法</div><h2>全部是型別化 UID。<br>裸 id 直接擋。</h2>
-<div class="refs">
-<div class="ref"><b>node:</b>card<br><b>web:</b>shop-grid<br><b>fx:</b>fx-spring</div>
-<div class="ref"><b>node:</b>recipe-boss-smite<br><b>node:</b>formula-bounce-decay<br>1,547 / 1,547 全解析</div></div>
-<p>特效保持簡單：最簡單的 FX 母體拉強度，節奏套公式，不寫死毫秒。31 支母體、645 條公式、61 張配方基底。</p></section>
-<section class="scene"><div class="kicker">05 · 先白模型，再風格</div><h2>結構不動，<br>換皮只換 token。</h2>
-<div class="skin">
-<div class="card a"><b>奶油深綠</b><span>同一組積木<br>同一種容量</span></div>
-<div class="card b"><b>深色</b><span>同一組積木<br>同一種狀態</span></div>
-<div class="card c"><b>冷藍</b><span>同一組積木<br>只換 token</span></div></div>
-<p>白模型決定下限——齊全、對齊、不溢出。風格與品味，決定上限。</p></section>
-<section class="scene"><div class="kicker">VERI SPINE · NULLNODE8</div><h2>拼裝，不用猜。</h2>
-<p class="big">662 積木 · 0 依賴 · Node ≥ 18</p>
-<p class="mono">git clone https://github.com/NULLNODE8/veri-spine.git<br>node veri.mjs stats</p>
-<p><strong>先白模型，再風格。</strong></p></section>
-</div>
+  <div class="frame">
+    <div class="topbar">
+      <span><i class="dot"></i>VERI SPINE · v2.3</span>
+      <span id="idx">01 / 07</span>
+    </div>
+
+    <!-- Scene 0: Spine Snap -->
+    <section class="scene">
+      <div class="hero">
+        <svg viewBox="0 0 24 24" role="img" aria-label="VERI Spine 脊椎圖示">
+          <g fill="#1E4D35">
+            <path class="v1" d="M8 2Q8 1.4 8.7 1.4Q12 1.85 15.3 1.4Q16 1.4 16 2V2.3H17.95A0.85 0.85 0 0 1 17.95 4H16V4.3Q16 4.9 15.2 5.05Q12 5.35 8.8 5.05Q8 4.9 8 4.3V4H6.05A0.85 0.85 0 0 1 6.05 2.3H8Z"/>
+            <path class="v3" d="M7.6 9.4Q7.6 8.8 8.3 8.8Q12 9.25 15.7 8.8Q16.4 8.8 16.4 9.4V9.7H18.9A0.9 0.9 0 0 1 18.9 11.5H16.4V11.8Q16.4 12.4 15.6 12.55Q12 12.85 8.4 12.55Q7.6 12.4 7.6 11.8V11.5H5.1A0.9 0.9 0 0 1 5.1 9.7H7.6Z"/>
+            <path class="v5" d="M7.3 16.9Q7.3 16.3 8 16.3Q12 16.75 16 16.3Q16.7 16.3 16.7 16.9V17.1H19.65A0.95 0.95 0 0 1 19.65 19H16.7V19.2Q16.7 19.8 15.9 19.95Q12 20.3 8.1 19.95Q7.3 19.8 7.3 19.2V19H4.35A0.95 0.95 0 0 1 4.35 17.1H7.3Z"/>
+            <path class="v6" d="M9.5 21Q12 21.35 14.5 21Q14.6 21.4 12.65 22.45Q12 23.15 11.35 22.45Q9.4 21.4 9.5 21Z"/>
+          </g>
+          <g fill="#76A688">
+            <path class="v2" d="M8.62 6.18Q12 6.58 15.38 6.18A0.72 0.72 0 0 1 15.38 7.62Q12 8.02 8.62 7.62A0.72 0.72 0 0 1 8.62 6.18Z"/>
+            <path class="v4" d="M8.32 13.68Q12 14.08 15.68 13.68A0.72 0.72 0 0 1 15.68 15.12Q12 15.52 8.32 15.12A0.72 0.72 0 0 1 8.32 13.68Z"/>
+          </g>
+        </svg>
+        <div>
+          <div class="kicker">NULLNODE8 · 白模型脊椎</div>
+          <h1>VERI Spine</h1>
+          <p><strong>給 AI 做介面的白模型積木庫。</strong><br>容量鎖死、狀態齊全——拼裝，不用猜。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 1: Problem -->
+    <section class="scene">
+      <div class="kicker">01 · 痛點</div>
+      <h2>為 6 件寫的版面，被餵了 60 件。</h2>
+      <p>AI 生成的介面看起來合理——直到真實資料進來，底下沒有任何結構合約。</p>
+      <div class="pile" id="pile">
+        <span class="chip">卡片 ×6</span>
+        <span class="chip">卡片 ×12</span>
+        <span class="chip">卡片 ×24</span>
+        <span class="chip bad">卡片 ×60 — 直接溢出</span>
+        <span class="chip bad">空狀態？</span>
+        <span class="chip bad">錯誤狀態？</span>
+      </div>
+    </section>
+
+    <!-- Scene 2: 662 Blocks -->
+    <section class="scene">
+      <div class="kicker">02 · 白模型登記庫</div>
+      <div class="big"><span id="count">0</span> 件積木</div>
+      <p>每件積木事先宣告槽位、狀態、型別化欄位——以及精確的容量天花板。</p>
+      <div class="grid">
+        <div class="card"><b>183</b><span>Web 骨架<br>卡片、格線、抽屜、表格</span></div>
+        <div class="card"><b>185</b><span>特效積木<br>進場、按壓、揭曉、儀式</span></div>
+        <div class="card"><b>74 / 74</b><span>母節點零空缺<br>36 骨架＋38 特效</span></div>
+      </div>
+    </section>
+
+    <!-- Scene 3: Capacity Gate -->
+    <section class="scene">
+      <div class="kicker">03 · 容量三段 · web:shop-grid</div>
+      <h2>裝不下，門禁直接擋。<br>還指名改用哪一支。</h2>
+      <div class="meter" id="meter">
+        <div><b>3</b>sweet 理想</div>
+        <div><b>12</b>soft 警告</div>
+        <div><b>24</b>hard 天花板</div>
+        <div><b>25</b>直接擋下</div>
+      </div>
+      <div class="gate-pill mono" id="capmsg">✓ 放 3 件：sweet，剛剛好</div>
+    </section>
+
+    <!-- Scene 4: nodeRef -->
+    <section class="scene">
+      <div class="kicker">04 · 型別化引用（nodeRef）</div>
+      <h2>統一引用語法。<br>零懸空、裸 id 直接擋。</h2>
+      <div class="refs mono">
+        <div class="ref">
+          <b>node:</b>card<br>
+          <b>web:</b>shop-grid<br>
+          <b>fx:</b>fx-spring<br>
+          <span class="no">✕ shop-grid → 拒絕（裸 id）</span>
+        </div>
+        <div class="ref">
+          <b>node:</b>recipe-boss-smite<br>
+          <b>node:</b>formula-bounce-decay<br>
+          645 條公式 · 61 張配方基底<br>
+          <span class="ok">✓ 1,547 / 1,547 全解析</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 5: Live Token Swap -->
+    <section class="scene">
+      <div class="kicker">05 · 先白模型，再風格</div>
+      <h2>結構完全不動，<br>換皮只換 token。</h2>
+      <div class="swap-layout">
+        <div class="live-ui" id="liveui">
+          <div class="ui-head">
+            <span class="ui-title">web:shop-grid</span>
+            <span class="ui-tag mono" id="uitag">token: 奶油深綠</span>
+          </div>
+          <div class="ui-slots">
+            <div class="slot">slot:01</div>
+            <div class="slot">slot:02</div>
+            <div class="slot">slot:03</div>
+          </div>
+          <div class="ui-foot mono">版面位移: 0px · 容量鎖死: 3 / 12 / 24</div>
+        </div>
+        <div class="token-list" id="toklist">
+          <div class="tok on"><span>奶油深綠</span><small>預設</small></div>
+          <div class="tok"><span>黑曜深色</span><small>只換 token</small></div>
+          <div class="tok"><span>藍圖冷藍</span><small>只換 token</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 6: Closing -->
+    <section class="scene">
+      <div class="kicker">VERI SPINE · NULLNODE8</div>
+      <h2>拼裝，不用猜。</h2>
+      <div class="pills">
+        <span class="pill">662 積木</span>
+        <span class="pill">79 / 79 測試通過</span>
+        <span class="pill">0 依賴</span>
+        <span class="pill">MIT 授權</span>
+      </div>
+      <div class="cmd mono">
+        <b>$</b> git clone https://github.com/NULLNODE8/veri-spine.git<br>
+        <b>$</b> node veri.mjs validate
+      </div>
+    </section>
+
+    <div class="progress-track"><div class="progress-bar" id="pbar"></div></div>
+  </div>
 </div>
 <script>
 const scenes=[...document.querySelectorAll('.scene')];
-const durs=[2600,2600,3000,3400,3000,2800,4000];
+const durs=[1900,3000,2900,4200,3000,3600,3200];
+const totalDur=durs.reduce((a,b)=>a+b,0);
+const starts=[];{let s=0;for(const d of durs){starts.push(s);s+=d}}
+const pbar=document.getElementById('pbar');
+const idxEl=document.getElementById('idx');
+const chips=[...document.querySelectorAll('#pile .chip')];
+const cells=[...document.querySelectorAll('#meter div')];
+const capMsg=document.getElementById('capmsg');
+const liveUi=document.getElementById('liveui');
+const uiTag=document.getElementById('uitag');
+const toks=[...document.querySelectorAll('#toklist .tok')];
+const countEl=document.getElementById('count');
+
+const capSteps=[
+  {cls:'hot',  msg:'✓ 放 3 件：sweet，剛剛好', blk:false},
+  {cls:'warn', msg:'⚠ 放 12 件：soft 上限，門禁警告', blk:false},
+  {cls:'hot',  msg:'● 放 24 件：hard 天花板，還裝得下', blk:false},
+  {cls:'block',msg:'✕ 放 25 件：直接擋下 → 改用 web:ledger-list', blk:true}
+];
+const themes=[
+  {cls:'',       tag:'token: 奶油深綠'},
+  {cls:'t-dark', tag:'token: 黑曜深色'},
+  {cls:'t-blue', tag:'token: 藍圖冷藍'}
+];
+
+let lastScene=-1;
+function renderAt(ms){
+  const t=((ms%totalDur)+totalDur)%totalDur;
+  pbar.style.width=(t/totalDur*100).toFixed(2)+'%';
+  let s=0;
+  for(let i=0;i<durs.length;i++){if(t>=starts[i])s=i}
+  const local=t-starts[s];
+  if(s!==lastScene){
+    scenes.forEach((el,j)=>el.classList.toggle('active',j===s));
+    idxEl.textContent=String(s+1).padStart(2,'0')+' / 07';
+    lastScene=s;
+  }
+  if(s===1){
+    chips.forEach((c,i)=>{
+      const on=local>=180+i*240;
+      c.classList.toggle('in',on);
+      c.classList.toggle('shake',i===3&&local>=900&&local<1450);
+    });
+  }
+  if(s===2){
+    const p=Math.min(1,Math.max(0,(local-120)/1050));
+    const eased=1-Math.pow(1-p,3);
+    countEl.textContent=Math.round(662*eased);
+  }
+  if(s===3){
+    const stepIdx=local<750?0:local<1500?1:local<2250?2:3;
+    cells.forEach((c,i)=>c.className=i===stepIdx?capSteps[stepIdx].cls:'');
+    capMsg.textContent=capSteps[stepIdx].msg;
+    capMsg.classList.toggle('is-block',capSteps[stepIdx].blk);
+  }
+  if(s===5){
+    const thIdx=local<1150?0:local<2350?1:2;
+    liveUi.className='live-ui'+(themes[thIdx].cls?' '+themes[thIdx].cls:'');
+    uiTag.textContent=themes[thIdx].tag;
+    toks.forEach((el,i)=>el.classList.toggle('on',i===thIdx));
+  }
+}
+
+window.__totalDur=totalDur;
+window.__renderAt=renderAt;
+
 const q=new URLSearchParams(location.search);
-const still=q.get('still')==='1';
-let cur=0,playing=!still,timer=null;
-function countUp(){const el=document.getElementById('count');
- if(still){el.textContent='662';return}
- let n=0;el.textContent='0';
- const iv=setInterval(()=>{n+=22;if(n>=662){n=662;clearInterval(iv)}el.textContent=n},36)}
-function capDemo(){const cells=[...document.querySelectorAll('#meter div')],msg=document.getElementById('capmsg');
- const zh=document.documentElement.lang.startsWith('zh');
- const steps=[['hot',zh?'放 3 件：sweet，剛剛好。':'3 items: sweet, just right.'],['warn',zh?'放 12 件：soft 上限，門禁警告。':'12 items: soft limit, gate warns.'],['hot',zh?'放 24 件：hard 天花板，還裝得下。':'24 items: hard ceiling, still fits.'],['block',zh?'放 25 件：擋下，改用 web:ledger-list。':'25 items: blocked — use web:ledger-list.']];
- if(still){cells.forEach(c=>c.className='');cells[3].className='block';msg.textContent=steps[3][1];return}
- let i=0;const step=()=>{if(cur!==3)return;cells.forEach(c=>c.className='');cells[i].className=steps[i][0];msg.textContent=steps[i][1];i=(i+1)%4};
- step();window._cap=setInterval(step,800)}
-function show(i){cur=Math.max(0,Math.min(scenes.length-1,i));
- scenes.forEach((s,j)=>s.classList.toggle('active',j===cur));
- clearInterval(window._cap);
- if(cur===2)countUp(); if(cur===3)capDemo();}
-function schedule(){clearTimeout(timer);if(!playing)return;
- timer=setTimeout(()=>{if(cur<scenes.length-1){show(cur+1);schedule()}else playing=false},durs[cur])}
-document.querySelector('.stage').addEventListener('click',()=>{
- if(cur===scenes.length-1&&!playing){show(0);playing=true;schedule()}
- else{playing=!playing;if(playing)schedule();else clearTimeout(timer)}});
-show(Math.min(6,Math.max(0,parseInt(q.get('scene')||'0',10)||0)));
-schedule();
-</script></body></html>
+if(q.has('t')){
+  renderAt(parseFloat(q.get('t'))||0);
+}else{
+  let start=performance.now(),paused=false,pausedAt=0;
+  function loop(now){
+    if(!paused)renderAt(now-start);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  document.querySelector('.stage').addEventListener('click',()=>{
+    if(!paused){paused=true;pausedAt=performance.now()-start}
+    else{paused=false;start=performance.now()-pausedAt}
+  });
+}
+</script>
+</body>
+</html>
