@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/mothers-74%2F74-76A688" alt="74 of 74 mothers">
   <img src="https://img.shields.io/badge/node-%3E%3D18-76A688" alt="Node.js 18 or later">
   <img src="https://img.shields.io/badge/dependencies-0-1E4D35" alt="Zero dependencies">
-  <img src="https://img.shields.io/badge/license-TBD-lightgrey" alt="License to be decided">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1E4D35" alt="MIT License"></a>
 </p>
 
 <p align="center">
@@ -323,7 +323,7 @@ veri-spine/
 
 ## 授權
 
-TBD——尚未選定。授權檔落地前，保留所有權利。
+MIT 授權——詳見 [`LICENSE`](LICENSE)。
 
 ---
 

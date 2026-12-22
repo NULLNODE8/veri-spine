@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/mothers-74%2F74-76A688" alt="74 of 74 mothers">
   <img src="https://img.shields.io/badge/node-%3E%3D18-76A688" alt="Node.js 18 or later">
   <img src="https://img.shields.io/badge/dependencies-0-1E4D35" alt="Zero dependencies">
-  <img src="https://img.shields.io/badge/license-TBD-lightgrey" alt="License to be decided">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1E4D35" alt="MIT License"></a>
 </p>
 
 <p align="center">
@@ -323,7 +323,7 @@ Run `node test.mjs` before opening a PR and keep it at `79/79` (or grow it).
 
 ## License
 
-TBD — not yet chosen. Until a license file lands, all rights reserved.
+MIT — see [`LICENSE`](LICENSE).
 
 ---
 
