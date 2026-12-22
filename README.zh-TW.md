@@ -11,12 +11,18 @@
 
 <p align="center">
   <a href="https://github.com/NULLNODE8/veri-spine/stargazers"><img src="https://img.shields.io/github/stars/NULLNODE8/veri-spine?style=flat&color=1E4D35" alt="GitHub stars"></a>
+  <img src="https://img.shields.io/badge/tests-79%2F79%20passing-1E4D35" alt="79 of 79 tests passing">
   <img src="https://img.shields.io/badge/blocks-662-1E4D35" alt="662 blocks">
   <img src="https://img.shields.io/badge/mothers-74%2F74-76A688" alt="74 of 74 mothers">
-  <img src="https://img.shields.io/badge/tests-79%2F79%20passing-1E4D35" alt="79 of 79 tests passing">
   <img src="https://img.shields.io/badge/node-%3E%3D18-76A688" alt="Node.js 18 or later">
   <img src="https://img.shields.io/badge/dependencies-0-1E4D35" alt="Zero dependencies">
   <img src="https://img.shields.io/badge/license-TBD-lightgrey" alt="License to be decided">
+</p>
+
+<p align="center">
+  <a href="https://nullnode8.github.io/veri-spine/examples/canvas.html"><img src="https://img.shields.io/badge/▶%20線上互動體驗-開啟%20Canvas-1E4D35?style=for-the-badge" alt="線上互動體驗"></a>
+  &nbsp;
+  <a href="https://nullnode8.github.io/veri-spine/stress/stress-wall.html"><img src="https://img.shields.io/badge/🧱%20天花板實測牆-662%20積木樣本-76A688?style=for-the-badge" alt="天花板實測牆"></a>
 </p>
 
 <p align="center">
@@ -101,8 +107,8 @@ node test.mjs                    # 執行全測試（79 項檢查）
 
 > [!TIP]
 > **想直接看互動畫面？完全不用 build：**
-> - 互動體驗：用瀏覽器直接打開 [`examples/canvas.html`](examples/canvas.html)，可即時操作容量三段、`nodeRef` 檢查與 FX 強度。
-> - 天花板實測牆：打開 [`stress/stress-wall.html`](stress/stress-wall.html)，查看各積木在容量極限下的渲染樣本。
+> - 互動體驗：[**直接開啟線上 Canvas →**](https://nullnode8.github.io/veri-spine/examples/canvas.html)（或在本機開 [`examples/canvas.html`](examples/canvas.html)），可即時操作容量三段、`nodeRef` 檢查與 FX 強度。
+> - 天花板實測牆：[**直接開啟線上 Stress Wall →**](https://nullnode8.github.io/veri-spine/stress/stress-wall.html)（或在本機開 [`stress/stress-wall.html`](stress/stress-wall.html)），查看各積木在容量極限下的渲染樣本。
 
 ---
 

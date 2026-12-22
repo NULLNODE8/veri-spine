@@ -11,12 +11,18 @@
 
 <p align="center">
   <a href="https://github.com/NULLNODE8/veri-spine/stargazers"><img src="https://img.shields.io/github/stars/NULLNODE8/veri-spine?style=flat&color=1E4D35" alt="GitHub stars"></a>
+  <img src="https://img.shields.io/badge/tests-79%2F79%20passing-1E4D35" alt="79 of 79 tests passing">
   <img src="https://img.shields.io/badge/blocks-662-1E4D35" alt="662 blocks">
   <img src="https://img.shields.io/badge/mothers-74%2F74-76A688" alt="74 of 74 mothers">
-  <img src="https://img.shields.io/badge/tests-79%2F79%20passing-1E4D35" alt="79 of 79 tests passing">
   <img src="https://img.shields.io/badge/node-%3E%3D18-76A688" alt="Node.js 18 or later">
   <img src="https://img.shields.io/badge/dependencies-0-1E4D35" alt="Zero dependencies">
   <img src="https://img.shields.io/badge/license-TBD-lightgrey" alt="License to be decided">
+</p>
+
+<p align="center">
+  <a href="https://nullnode8.github.io/veri-spine/examples/canvas.html"><img src="https://img.shields.io/badge/▶%20Live%20Interactive%20Demo-Open%20Canvas-1E4D35?style=for-the-badge" alt="Live Interactive Demo"></a>
+  &nbsp;
+  <a href="https://nullnode8.github.io/veri-spine/stress/stress-wall.html"><img src="https://img.shields.io/badge/🧱%20Stress%20Wall-662%20Ceiling%20Proofs-76A688?style=for-the-badge" alt="Stress Wall"></a>
 </p>
 
 <p align="center">
@@ -101,8 +107,8 @@ node test.mjs                    # run full test suite (79 checks)
 
 > [!TIP]
 > **Want to try it visually? Zero build step required.**
-> - Interactive playground: open [`examples/canvas.html`](examples/canvas.html) in your browser to test capacity tiers, `nodeRef` validation, and FX intensity live.
-> - Ceiling proofs: open [`stress/stress-wall.html`](stress/stress-wall.html) to inspect rendered hard-limit stress samples across blocks.
+> - Interactive playground: [**Open Live Canvas →**](https://nullnode8.github.io/veri-spine/examples/canvas.html) (or open [`examples/canvas.html`](examples/canvas.html) locally) to test capacity tiers, `nodeRef` validation, and FX intensity live.
+> - Ceiling proofs: [**Open Live Stress Wall →**](https://nullnode8.github.io/veri-spine/stress/stress-wall.html) (or open [`stress/stress-wall.html`](stress/stress-wall.html) locally) to inspect rendered hard-limit stress samples across blocks.
 
 ---
 
